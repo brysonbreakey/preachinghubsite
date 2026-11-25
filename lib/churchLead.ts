@@ -1,0 +1,132 @@
+// Qualification form for /churches: options, validation and routing. Shared by the form (client)
+// and /api/church-lead (server), so both agree on what is allowed.
+
+export const ROLES = [
+  { value: "lead_pastor", label: "Lead/Senior Pastor" },
+  { value: "executive_pastor", label: "Executive Pastor" },
+  { value: "associate_pastor", label: "Associate/Campus Pastor" },
+  { value: "youth_pastor", label: "Youth/Young Adults Pastor" },
+  { value: "ministry_leader", label: "Other Ministry Leader" },
+  { value: "individual", label: "Individual Preacher" },
+] as const;
+
+export const PREACHER_COUNTS = [
+  { value: "none", label: "None yet" },
+  { value: "1-2", label: "1–2" },
+  { value: "3-5", label: "3–5" },
+  { value: "6-10", label: "6–10" },
+  { value: "11+", label: "11+" },
+] as const;
+
+export const CHALLENGES = [
+  { value: "finding", label: "Finding and developing emerging preachers" },
+  { value: "standards", label: "Establishing consistent sermon preparation standards" },
+  { value: "opportunities", label: "Creating more preaching opportunities" },
+  { value: "feedback", label: "Providing effective sermon feedback" },
+  { value: "time", label: "Finding time to coach my team" },
+  { value: "other", label: "Other" },
+] as const;
+
+export const INVESTMENT = [
+  { value: "ready", label: "Yes, we're ready to invest." },
+  { value: "potentially", label: "Potentially, but I'll need to discuss it with our leadership." },
+  { value: "not_now", label: "Not right now; I'm primarily exploring free resources." },
+] as const;
+
+export const PARTNERSHIP_IDS = ["develop", "equip", "partner"] as const;
+
+export type Outcome = "book" | "nurture" | "individual";
+
+export type StrategyAnswers = {
+  role: (typeof ROLES)[number]["value"];
+  preachers: (typeof PREACHER_COUNTS)[number]["value"];
+  challenge: (typeof CHALLENGES)[number]["value"];
+  investment: (typeof INVESTMENT)[number]["value"];
+};
+
+/**
+ * Individual preachers go to the individual offering. Anyone only looking for free resources goes
+ * to the training. Everyone else books: church size, "none yet" and not being the final decision
+ * maker never disqualify.
+ */
+export function routeLead({ role, investment }: Pick<StrategyAnswers, "role" | "investment">): Outcome {
+  if (role === "individual") return "individual";
+  if (investment === "not_now") return "nurture";
+  return "book";
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+
+export const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"] as const;
+export type Attribution = Partial<Record<(typeof UTM_KEYS)[number], string>> & {
+  referrer?: string;
+  landing_page?: string;
+};
+
+const clean = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+
+export function parseAttribution(value: unknown): Attribution {
+  const src = (value && typeof value === "object" ? value : {}) as Record<string, unknown>;
+  const out: Attribution = {};
+  for (const key of [...UTM_KEYS, "referrer", "landing_page"] as const) {
+    const v = clean(src[key], 300);
+    if (v) out[key] = v;
+  }
+  return out;
+}
+
+export type Contact = { name: string; email: string };
+export type StrategyLead = Contact &
+  StrategyAnswers & { churchName: string; churchWebsite: string; partnership: string | null };
+
+export type Parsed<T> = { ok: true; value: T } | { ok: false; errors: Record<string, string> };
+
+function contactErrors(body: Record<string, unknown>) {
+  const name = clean(body.name, 120);
+  const email = clean(body.email, 200).toLowerCase();
+  const errors: Record<string, string> = {};
+  if (name.split(/\s+/).filter(Boolean).length < 2) errors.name = "Enter your first and last name.";
+  if (!EMAIL_RE.test(email)) errors.email = "Enter a valid email address.";
+  return { name, email, errors };
+}
+
+export function parseContact(body: Record<string, unknown>): Parsed<Contact> {
+  const { name, email, errors } = contactErrors(body);
+  return Object.keys(errors).length ? { ok: false, errors } : { ok: true, value: { name, email } };
+}
+
+const pick = <T extends string>(options: readonly { value: T }[], v: unknown): T | null =>
+  options.find((o) => o.value === v)?.value ?? null;
+
+export function parseStrategyLead(body: Record<string, unknown>): Parsed<StrategyLead> {
+  const { name, email, errors } = contactErrors(body);
+  const churchName = clean(body.churchName, 200);
+  const churchWebsite = clean(body.churchWebsite, 300);
+  const role = pick(ROLES, body.role);
+  const preachers = pick(PREACHER_COUNTS, body.preachers);
+  const challenge = pick(CHALLENGES, body.challenge);
+  const investment = pick(INVESTMENT, body.investment);
+  const partnership = PARTNERSHIP_IDS.find((p) => p === body.partnership) ?? null;
+
+  if (!churchName) errors.churchName = "Enter your church's name.";
+  if (!role) errors.role = "Choose your role.";
+  if (!preachers) errors.preachers = "Choose how many preachers.";
+  if (!challenge) errors.challenge = "Choose your biggest challenge.";
+  if (!investment) errors.investment = "Choose the option that fits.";
+  if (Object.keys(errors).length) return { ok: false, errors };
+
+  return {
+    ok: true,
+    value: {
+      name,
+      email,
+      churchName,
+      churchWebsite,
+      partnership,
+      role: role!,
+      preachers: preachers!,
+      challenge: challenge!,
+      investment: investment!,
+    },
+  };
+}
