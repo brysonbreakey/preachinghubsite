@@ -93,18 +93,6 @@ export function TrainingButton({ location, variant = "outline", className = "" }
   );
 }
 
-export function ExploreLink({ className = "" }: { className?: string }) {
-  return (
-    <a
-      href="#pricing"
-      onClick={() => posthog.capture("churches_cta_clicked", { cta: "explore", location: "hero" })}
-      className={`${STYLES.outline} ${className}`}
-    >
-      Explore Church Partnerships
-    </a>
-  );
-}
-
 // ─── Form pieces ─────────────────────────────────────────────────────────────
 
 const inputClass =
@@ -415,7 +403,7 @@ export function ChurchActionsProvider({ children }: { children: React.ReactNode 
             <div className="mt-3 space-y-4">
               <p className="text-slate-600">
                 {view === "nurture" ? "It's the best next step while you explore. " : ""}
-                Learn the five essential components of a healthy preaching development system: People, Process, Practice, Progress and Partnership.
+                Learn the five parts of a healthy preaching team: People, Process, Practice, Progress and Partnership.
               </p>
               {TRAINING_URL && view === "nurture" ? (
                 <a href={TRAINING_URL} className={`${STYLES.primary} w-full`}>

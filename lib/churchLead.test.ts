@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseAttribution, parseStrategyLead, routeLead } from "@/lib/churchLead";
-import { COMMON_INCLUSIONS, PARTNERSHIPS } from "@/lib/churches";
+import { PARTNERSHIPS, WHAT_YOU_GET } from "@/lib/churches";
 
 const good = {
   name: "Ann Lee",
@@ -43,12 +43,13 @@ describe("church lead validation", () => {
 });
 
 describe("published pricing", () => {
-  it("keeps the prices, licenses and coaching minutes", () => {
+  it("keeps the prices, preacher counts and coaching minutes", () => {
+    const [develop, equip, partner] = PARTNERSHIPS;
     expect(PARTNERSHIPS.map((p) => p.price)).toEqual([199, 399, 699]);
-    expect(PARTNERSHIPS[0].includes).toContain("3 full PreachingHub licenses");
-    expect(PARTNERSHIPS[0].includes.join()).not.toMatch(/private coaching/i);
-    expect(PARTNERSHIPS[1].includes).toContain("30 minutes of private coaching every month");
-    expect(PARTNERSHIPS[2].includes).toEqual(expect.arrayContaining(["5 total PreachingHub licenses", "60 total minutes of private coaching every month"]));
-    expect(COMMON_INCLUSIONS).toHaveLength(14);
+    expect(develop.includes).toContain("3 preachers");
+    expect(develop.includes.join()).not.toMatch(/coaching/i);
+    expect(equip.includes).toContain("30 minutes of private coaching every month");
+    expect(partner.includes).toEqual(expect.arrayContaining(["5 preachers", "60 minutes of private coaching every month"]));
+    expect(WHAT_YOU_GET).toHaveLength(4);
   });
 });
