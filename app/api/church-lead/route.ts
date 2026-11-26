@@ -7,6 +7,10 @@ import { supabaseAdmin } from "@/lib/supabase";
 // Spam protection: a hidden honeypot field, a minimum time on the form, a per-IP limit (per server
 // instance, so best effort) and a per-email limit checked in the database.
 const MIN_FILL_MS = 3000;
+// The 20-minute strategy call schedule, in Google's long form so it can be embedded.
+// STRATEGY_BOOKING_URL overrides it.
+const DEFAULT_BOOKING_URL =
+  "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1a4wYhW_fGhkBHXkZGJGl0G2tuXvqRtNg-zcbKLMYLRjJC292oAAl5snwT39mMDZkpECdp42Wk";
 const IP_LIMIT = 8;
 const IP_WINDOW_MS = 10 * 60 * 1000;
 const EMAIL_LIMIT_PER_HOUR = 4;
@@ -107,6 +111,6 @@ export async function POST(req: NextRequest) {
   }
 
   // The calendar link is only sent to people who qualified.
-  const bookingUrl = outcome === "book" ? process.env.STRATEGY_BOOKING_URL || null : null;
+  const bookingUrl = outcome === "book" ? process.env.STRATEGY_BOOKING_URL || DEFAULT_BOOKING_URL : null;
   return NextResponse.json({ ok: true, outcome, bookingUrl });
 }
