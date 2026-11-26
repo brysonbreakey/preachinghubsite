@@ -358,7 +358,7 @@ export async function addChurchContact({
   email: string
   firstName?: string
   lastName?: string
-  tag: 'church-strategy-lead' | 'church-nurture' | 'church-blueprint-training'
+  tag: 'church-strategy-lead' | 'church-nurture' | 'church-playbook-training'
 }): Promise<void> {
   await upsertContact({ email, firstName, tags: [tag], fields: lastName ? { last_name: lastName } : undefined })
 }

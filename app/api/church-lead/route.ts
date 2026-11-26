@@ -99,7 +99,7 @@ export async function POST(req: NextRequest) {
         email,
         firstName,
         lastName: rest.join(" "),
-        tag: outcome === "book" ? "church-strategy-lead" : outcome === "training" ? "church-blueprint-training" : "church-nurture",
+        tag: outcome === "book" ? "church-strategy-lead" : outcome === "training" ? "church-playbook-training" : "church-nurture",
       });
     } catch (err) {
       console.error("church-lead: kit failed", err);

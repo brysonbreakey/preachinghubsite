@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ChurchActionsProvider, StrategyButton, TrainingButton } from "@/components/churches/ChurchActions";
-import { EXTRA_LICENSE_PRICE, FAQS, PARTNERSHIPS, STARTING_PRICE, WHAT_YOU_GET } from "@/lib/churches";
+import { EVERY_PARTNERSHIP, EXTRA_LICENSE_PRICE, FAQS, PARTNERSHIPS, STARTING_PRICE, WHAT_YOU_GET } from "@/lib/churches";
 import { CHURCHES_TESTIMONIALS } from "@/lib/testimonials";
 
 // One offer, said plainly: the outcome, what you get, how it starts, what it costs. If a new
@@ -26,7 +26,7 @@ function Hero() {
           Build a preaching team you can <span className={`${accent} text-[#4F46E5]`}>trust.</span>
         </h1>
         <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-slate-700 sm:text-xl">
-          We help you develop your preachers: a 90-day plan, monthly live coaching and the tools to prepare and get feedback. You don&apos;t have to become a full-time preaching coach.
+          We help you develop your youth pastor, young adult pastor and future preachers with a 90-day plan, monthly live training and an AI preaching coach. You don&apos;t have to become a full-time preaching coach.
         </p>
         <StrategyButton location="hero" className="w-full sm:w-auto">
           Book a Free Strategy Session
@@ -47,7 +47,7 @@ function Problem() {
     <Section narrow className="bg-white text-center">
       <h2 className={`${H2} mb-5`}>Take a Sunday off without worrying about the pulpit.</h2>
       <p className="text-lg leading-relaxed text-slate-600">
-        You have people with real potential. What you don&apos;t have is five extra hours a week to train them, so you keep preaching. The missing piece isn&apos;t talent. It&apos;s a system.
+        Your youth pastor is ready for more. Your young adult pastor preaches often but rarely gets real feedback. Someone in your church keeps saying they feel called to preach. What you don&apos;t have is five extra hours a week to train them. The missing piece isn&apos;t talent. It&apos;s a system.
       </p>
     </Section>
   );
@@ -86,15 +86,15 @@ function WhatYouGet() {
 }
 
 const STEPS = [
-  { title: "Meet for 20 minutes", body: "Tell us about your preachers and what you want to see in 90 days." },
-  { title: "Get your plan", body: "A development plan for your team. It's yours whether or not you partner with us." },
-  { title: "Your preachers start growing", body: "Each month they prepare, practice, get feedback and get coached." },
+  { title: "Meet for 20 minutes", body: "Tell us who you're developing, whether that's a youth pastor, a campus pastor or a first-time preacher." },
+  { title: "Get your plan", body: "A 90-day development plan for your team. It's yours whether or not you partner with us." },
+  { title: "Watch your preachers start growing", body: "Each month they prepare, practice, get feedback and get coached." },
 ];
 
 const SAMPLE_PLAN = [
   { when: "Days 1–30", focus: "One clear main idea" },
   { when: "Days 31–60", focus: "Application that lands" },
-  { when: "Days 61–90", focus: "More responsibility on the platform" },
+  { when: "Days 61–90", focus: "A first Sunday morning message" },
 ];
 
 function HowItWorks() {
@@ -115,7 +115,7 @@ function HowItWorks() {
         </ol>
         <figure className="rounded-2xl border border-slate-200 bg-[#faf8f4] p-6 shadow-xl shadow-slate-900/10 sm:p-8">
           <p className="inline-block rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-amber-900">Illustrative sample</p>
-          <figcaption className="mt-3 text-xl font-extrabold tracking-tight text-[#0f1530]">Your 90-day development plan</figcaption>
+          <figcaption className="mt-3 text-xl font-extrabold tracking-tight text-[#0f1530]">90-day plan: your youth pastor</figcaption>
           <ul className="mt-5 space-y-4">
             {SAMPLE_PLAN.map((m) => (
               <li key={m.when} className="border-l-2 border-[#4F46E5] pl-4">
@@ -130,6 +130,22 @@ function HowItWorks() {
   );
 }
 
+function CardList({ items }: { items: { title: string; detail: string }[] }) {
+  return (
+    <ul className="space-y-3">
+      {items.map((item) => (
+        <li key={item.title} className="flex gap-2.5 leading-snug">
+          <span aria-hidden="true" className="font-bold text-[#4F46E5]">✓</span>
+          <span>
+            <span className="block font-semibold text-slate-900">{item.title}</span>
+            <span className="block text-sm text-slate-500">{item.detail}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Pricing() {
   return (
     <Section id="pricing" className="bg-[#faf8f4]">
@@ -141,18 +157,22 @@ function Pricing() {
             {p.recommended && <p className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#4F46E5] px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-white">Recommended</p>}
             <h3 className="text-lg font-extrabold uppercase tracking-wide text-[#0f1530]">{p.name}</h3>
             <p className="mt-1 text-slate-600">{p.tagline}</p>
-            <p className="mt-5 mb-6">
+            <p className="mt-5">
               <span className="text-5xl font-extrabold tracking-tight text-[#0f1530]">${p.price}</span>
               <span className="text-slate-500">/month</span>
             </p>
-            <ul className="mb-8 space-y-3">
-              {p.includes.map((line) => (
-                <li key={line} className="flex gap-2.5 leading-snug text-slate-700">
-                  <span aria-hidden="true" className="font-bold text-[#4F46E5]">✓</span>
-                  {line}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-4 font-bold text-[#0f1530]">{p.preachers} preachers included</p>
+            <p className="mt-1 text-sm leading-snug text-slate-500">{p.example}</p>
+            {p.coaching.length > 0 && (
+              <div className="mt-6 rounded-2xl bg-indigo-50 p-4">
+                <p className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-[#4F46E5]">A real coach in your corner</p>
+                <CardList items={p.coaching} />
+              </div>
+            )}
+            <div className="mt-6 mb-8 px-1">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-slate-500">{p.coaching.length > 0 ? "Plus all of this" : "You get"}</p>
+              <CardList items={EVERY_PARTNERSHIP} />
+            </div>
             <StrategyButton location="pricing" partnership={p.id} variant={p.recommended ? "primary" : "outline"} className="mt-auto w-full">
               Explore {p.name}
             </StrategyButton>
@@ -226,7 +246,7 @@ function Faq() {
 function FinalCta() {
   return (
     <Section id="final-cta" narrow className="bg-[#0f1530] text-center text-white">
-      <h2 className="mb-4 text-3xl font-extrabold leading-tight text-balance sm:text-4xl">Your next great preacher might already be on your team.</h2>
+      <h2 className="mb-4 text-3xl font-extrabold leading-tight text-balance sm:text-4xl">Your next great preacher might be leading your youth ministry right now.</h2>
       <p className="mb-8 text-lg text-slate-300">Start with a free 20-minute session and get a plan for your team.</p>
       <StrategyButton location="final" variant="white" className="w-full sm:w-auto">
         Book a Free Strategy Session

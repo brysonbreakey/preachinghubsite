@@ -8,10 +8,23 @@ export type PartnershipId = "develop" | "equip" | "partner";
 
 /** The whole offer: what every church gets, each tied to the problem it removes. */
 export const WHAT_YOU_GET = [
-  { title: "A 90-day development plan", body: "Who you're developing, what each one works on, and when they preach.", solves: "No more guessing where to start." },
-  { title: "A live Preaching Lab every month", body: "Training, sermon workshopping and Q&A for your preachers.", solves: "They grow without you teaching it." },
-  { title: "PreachingHub for each preacher", body: "Sermon builder, rehearsal, Pulpit Mode and the training library.", solves: "Everyone prepares the same proven way." },
-  { title: "Feedback on every sermon", body: "An automated coaching report after they preach or rehearse.", solves: "You don't have to review it all." },
+  { title: "A 90-day development plan", body: "Who you're developing, what each one works on, and when they preach. Your youth pastor and your first-time preacher don't need the same next step.", solves: "No more guessing where to start." },
+  { title: "A live Preaching Lab every month", body: "Training, sermon workshopping and Q&A. Your young adult pastor, associate pastor and future preachers learn side by side.", solves: "They grow without you teaching it." },
+  { title: "An AI preaching coach for every preacher", body: "A coaching report on every sermon and a voice memo with the top takeaway, plus feedback on delivery and body language. Practice run on Tuesday or youth night message on Wednesday, they get coached.", solves: "You don't have to review every sermon." },
+  { title: "PreachingHub for every preacher", body: "Sermon Builder, rehearsal, Pulpit Mode and Preaching DNA, which shows each person's patterns over time.", solves: "Everyone prepares the same proven way." },
+];
+
+type CardItem = { title: string; detail: string };
+
+/** Spelled out on every pricing card, so nobody has to scroll up to learn what they're buying. */
+export const EVERY_PARTNERSHIP: CardItem[] = [
+  { title: "90-day development plan", detail: "A clear next step for each preacher" },
+  { title: "Monthly live Preaching Lab", detail: "Training, sermon workshopping and Q&A" },
+  { title: "Unlimited AI coaching reports", detail: "What's working, how to grow and the top priority" },
+  { title: "Voice memo from their AI coach", detail: "The main takeaway, said out loud" },
+  { title: "AI delivery analysis", detail: "Tone, volume, pace, filler words and body language" },
+  { title: "Preaching DNA", detail: "Strengths and habits across all their sermons" },
+  { title: "Sermon Builder and Pulpit Mode", detail: "Prepare, rehearse and preach in one place" },
 ];
 
 export const PARTNERSHIPS: {
@@ -19,16 +32,29 @@ export const PARTNERSHIPS: {
   name: string;
   tagline: string;
   price: number;
-  includes: string[];
+  preachers: number;
+  example: string;
+  /** Human coaching and leader support on top of EVERY_PARTNERSHIP. */
+  coaching: CardItem[];
   recommended?: boolean;
 }[] = [
-  { id: "develop", name: "Develop", tagline: "Give your team a system.", price: 199, includes: ["All 4 things above", "3 preachers"] },
+  {
+    id: "develop",
+    name: "Develop",
+    tagline: "Give your team a system.",
+    price: 199,
+    preachers: 3,
+    example: "Say, your youth pastor, young adult pastor and one future preacher.",
+    coaching: [],
+  },
   {
     id: "equip",
     name: "Equip",
     tagline: "Give your team a coach.",
     price: 399,
-    includes: ["All 4 things above", "3 preachers", "30 minutes of private coaching every month"],
+    preachers: 3,
+    example: "Say, an associate pastor, youth pastor and emerging preacher who are getting more Sundays.",
+    coaching: [{ title: "30 minutes of private coaching monthly", detail: "On a real upcoming sermon, one preacher's growth area or the whole team" }],
     recommended: true,
   },
   {
@@ -36,7 +62,13 @@ export const PARTNERSHIPS: {
     name: "Partner",
     tagline: "Get a partner who helps you lead it.",
     price: 699,
-    includes: ["All 4 things above", "5 preachers", "60 minutes of private coaching every month", "Quarterly strategy session with you", "Your 90-day plan, renewed each quarter"],
+    preachers: 5,
+    example: "Say, campus, youth and young adult pastors plus two future preachers.",
+    coaching: [
+      { title: "60 minutes of private coaching monthly", detail: "One session or two, on real sermons and real people" },
+      { title: "Quarterly strategy session with you", detail: "Decide who's ready for what next" },
+      { title: "A fresh 90-day plan each quarter", detail: "So development doesn't stall after the first one" },
+    ],
   },
 ];
 

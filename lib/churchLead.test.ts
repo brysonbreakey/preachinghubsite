@@ -46,10 +46,10 @@ describe("published pricing", () => {
   it("keeps the prices, preacher counts and coaching minutes", () => {
     const [develop, equip, partner] = PARTNERSHIPS;
     expect(PARTNERSHIPS.map((p) => p.price)).toEqual([199, 399, 699]);
-    expect(develop.includes).toContain("3 preachers");
-    expect(develop.includes.join()).not.toMatch(/coaching/i);
-    expect(equip.includes).toContain("30 minutes of private coaching every month");
-    expect(partner.includes).toEqual(expect.arrayContaining(["5 preachers", "60 minutes of private coaching every month"]));
+    expect(PARTNERSHIPS.map((p) => p.preachers)).toEqual([3, 3, 5]);
+    expect(develop.coaching).toEqual([]);
+    expect(equip.coaching.map((c) => c.title)).toContain("30 minutes of private coaching monthly");
+    expect(partner.coaching.map((c) => c.title)).toContain("60 minutes of private coaching monthly");
     expect(WHAT_YOU_GET).toHaveLength(4);
   });
 });

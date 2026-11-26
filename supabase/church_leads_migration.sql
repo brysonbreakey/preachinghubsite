@@ -1,4 +1,4 @@
--- Leads from /churches (Church Partnerships): the qualification form and the Blueprint training
+-- Leads from /churches (Church Partnerships): the qualification form and the Playbook training
 -- registration. Written and read only with the service role key (RLS on, no policies).
 create table if not exists public.church_leads (
   id uuid primary key default gen_random_uuid(),

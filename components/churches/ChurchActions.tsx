@@ -10,7 +10,7 @@ import { CHALLENGES, INVESTMENT, PREACHER_COUNTS, ROLES, UTM_KEYS, type Attribut
 import { PARTNERSHIPS, STARTING_PRICE, type PartnershipId } from "@/lib/churches";
 import { SIGNUP_URL } from "@/lib/urls";
 
-const TRAINING_URL = process.env.NEXT_PUBLIC_BLUEPRINT_TRAINING_URL || "";
+const TRAINING_URL = process.env.NEXT_PUBLIC_PLAYBOOK_TRAINING_URL || "";
 const ATTRIBUTION_KEY = "ph_churches_attribution";
 
 type View = "strategy" | "booking" | "nurture" | "individual" | "training" | "registered";
@@ -88,7 +88,7 @@ export function TrainingButton({ location, variant = "outline", className = "" }
   const { openTraining } = useActions();
   return (
     <button type="button" onClick={() => openTraining(location)} className={`${STYLES[variant]} ${className}`}>
-      {TRAINING_URL ? "Watch the Free Preaching Team Blueprint Training" : "Get the Free Preaching Team Blueprint Training"}
+      {TRAINING_URL ? "Watch the Free Preaching Team Playbook Training" : "Get the Free Preaching Team Playbook Training"}
     </button>
   );
 }
@@ -260,9 +260,9 @@ export function ChurchActionsProvider({ children }: { children: React.ReactNode 
   const heading: Record<View, string> = {
     strategy: "Tell us a little about your church.",
     booking: "Let's build your preaching team development plan.",
-    nurture: "Start with the free Preaching Team Blueprint.",
+    nurture: "Start with the free Preaching Team Playbook.",
     individual: "Developing your own preaching? Start here.",
-    training: "The free Preaching Team Blueprint training",
+    training: "The free Preaching Team Playbook training",
     registered: "You're registered.",
   };
 
