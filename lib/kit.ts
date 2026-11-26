@@ -348,17 +348,17 @@ export async function kitUpdateSubscriberFields(id: number, fields: Record<strin
   await kitFetch(`/subscribers/${id}`, { method: 'PUT', body: JSON.stringify({ fields }) }, JOB_RETRIES)
 }
 
-/** Church Partnerships (/churches). Only called when the person agreed to emails. */
+/** A /churches form submission: tagged "lead-pastor" and "church-lead". */
 export async function addChurchContact({
   email,
   firstName,
   lastName,
-  tag,
+  phone,
 }: {
   email: string
-  firstName?: string
-  lastName?: string
-  tag: 'church-strategy-lead' | 'church-nurture' | 'church-playbook-training'
+  firstName: string
+  lastName: string
+  phone: string
 }): Promise<void> {
-  await upsertContact({ email, firstName, tags: [tag], fields: lastName ? { last_name: lastName } : undefined })
+  await upsertContact({ email, firstName, tags: ['lead-pastor', 'church-lead'], fields: { last_name: lastName, mobile_phone: phone } })
 }

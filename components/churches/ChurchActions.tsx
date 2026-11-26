@@ -1,6 +1,6 @@
 "use client";
 
-// Everything interactive on /churches: the CTA buttons, the qualification / booking / training
+// Everything interactive on /churches: the CTA buttons, the qualification / booking
 // dialog and the mobile booking bar. Analytics events carry where a click happened and which
 // partnership, never anything the person typed or answered.
 
@@ -10,14 +10,12 @@ import { CHALLENGES, INVESTMENT, PREACHER_COUNTS, ROLES, UTM_KEYS, type Attribut
 import { PARTNERSHIPS, STARTING_PRICE, type PartnershipId } from "@/lib/churches";
 import { SIGNUP_URL } from "@/lib/urls";
 
-const TRAINING_URL = process.env.NEXT_PUBLIC_PLAYBOOK_TRAINING_URL || "";
 const ATTRIBUTION_KEY = "ph_churches_attribution";
 
-type View = "strategy" | "booking" | "nurture" | "individual" | "training" | "registered";
+type View = "strategy" | "booking" | "nurture" | "individual";
 
 type Actions = {
   openStrategy: (location: string, partnership?: PartnershipId) => void;
-  openTraining: (location: string) => void;
 };
 const Ctx = createContext<Actions | null>(null);
 const useActions = () => {
@@ -84,15 +82,6 @@ export function StrategyButton({
   );
 }
 
-export function TrainingButton({ location, variant = "outline", className = "" }: { location: string; variant?: keyof typeof STYLES; className?: string }) {
-  const { openTraining } = useActions();
-  return (
-    <button type="button" onClick={() => openTraining(location)} className={`${STYLES[variant]} ${className}`}>
-      {TRAINING_URL ? "Watch the Free Preaching Team Playbook Training" : "Get the Free Preaching Team Playbook Training"}
-    </button>
-  );
-}
-
 // ─── Form pieces ─────────────────────────────────────────────────────────────
 
 const inputClass =
@@ -139,7 +128,7 @@ const Select = ({ options, ...props }: React.SelectHTMLAttributes<HTMLSelectElem
   </select>
 );
 
-const EMPTY = { name: "", email: "", churchName: "", churchWebsite: "", role: "", preachers: "", challenge: "", investment: "", company_url: "" };
+const EMPTY = { firstName: "", lastName: "", email: "", phone: "", churchName: "", churchWebsite: "", role: "", preachers: "", challenge: "", investment: "", company_url: "" };
 
 // ─── Provider + dialog ───────────────────────────────────────────────────────
 
@@ -150,7 +139,6 @@ export function ChurchActionsProvider({ children }: { children: React.ReactNode 
   const [partnership, setPartnership] = useState<PartnershipId | null>(null);
   // Answers live here, so closing the dialog by accident doesn't throw them away.
   const [values, setValues] = useState(EMPTY);
-  const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState("");
   const [sending, setSending] = useState(false);
@@ -182,14 +170,6 @@ export function ChurchActionsProvider({ children }: { children: React.ReactNode 
     },
     [bookingUrl, show],
   );
-  const openTraining = useCallback(
-    (location: string) => {
-      posthog.capture("churches_cta_clicked", { cta: "training", location });
-      show("training");
-    },
-    [show],
-  );
-
   useEffect(() => {
     if (!open) return;
     document.body.style.overflow = "hidden";
@@ -203,14 +183,14 @@ export function ChurchActionsProvider({ children }: { children: React.ReactNode 
   }, [open, view, bookingUrl, partnership]);
 
   const set = (key: keyof typeof EMPTY) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    if (!started.current && view === "strategy") {
+    if (!started.current) {
       started.current = true;
       posthog.capture("churches_form_started", { partnership: partnership ?? "none" });
     }
     setValues((v) => ({ ...v, [key]: e.target.value }));
   };
 
-  async function submit(e: React.FormEvent, kind: "strategy" | "training") {
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
     setSending(true);
     setErrors({});
@@ -221,9 +201,7 @@ export function ChurchActionsProvider({ children }: { children: React.ReactNode 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...values,
-          kind,
           partnership,
-          consent,
           attribution: readAttribution(),
           distinctId: distinctId(),
           elapsedMs: Date.now() - openedAt.current,
@@ -233,11 +211,6 @@ export function ChurchActionsProvider({ children }: { children: React.ReactNode 
       if (!res.ok) {
         setErrors(data?.errors ?? {});
         setFormError(data?.error ?? "Something went wrong on our end. Please try again.");
-        return;
-      }
-      if (kind === "training") {
-        posthog.capture("churches_training_registered");
-        setView("registered");
         return;
       }
       const outcome = data.outcome as Outcome;
@@ -260,26 +233,14 @@ export function ChurchActionsProvider({ children }: { children: React.ReactNode 
   const heading: Record<View, string> = {
     strategy: "Tell us a little about your church.",
     booking: "Let's build your preaching team development plan.",
-    nurture: "Start with the free Preaching Team Playbook.",
+    nurture: "Thanks. We've got your details.",
     individual: "Developing your own preaching? Start here.",
-    training: "The free Preaching Team Playbook training",
-    registered: "You're registered.",
   };
 
   // The calendar embeds only from Google's full appointment-schedule address; short links open in a tab.
   const embed = bookingUrl && bookingUrl.startsWith("https://calendar.google.com/calendar/appointments/")
     ? `${bookingUrl}${bookingUrl.includes("?") ? "&" : "?"}gv=true`
     : null;
-
-  const consentLine = (
-    <p className="text-xs leading-relaxed text-slate-500">
-      We use your details to respond to you. See our{" "}
-      <a href="/privacy" target="_blank" className="underline underline-offset-2">
-        Privacy Policy
-      </a>
-      .
-    </p>
-  );
 
   const honeypot = (
     <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
@@ -297,7 +258,7 @@ export function ChurchActionsProvider({ children }: { children: React.ReactNode 
   );
 
   return (
-    <Ctx.Provider value={{ openStrategy, openTraining }}>
+    <Ctx.Provider value={{ openStrategy }}>
       {children}
       <MobileBar hidden={open} />
       <dialog
@@ -322,15 +283,23 @@ export function ChurchActionsProvider({ children }: { children: React.ReactNode 
           </h2>
 
           {view === "strategy" && (
-            <form onSubmit={(e) => submit(e, "strategy")} noValidate className="mt-2 space-y-4">
+            <form onSubmit={submit} noValidate className="mt-2 space-y-4">
               <p className="text-slate-600">This helps us prepare for your strategy session and make our time together as valuable as possible.</p>
               {chosenName && <p className="text-sm font-semibold text-[#4F46E5]">Interested in: {chosenName}. You don&apos;t have to decide yet.</p>}
               {honeypot}
-              <Field label="First and last name" error={errors.name}>
-                {(p) => <input {...p} autoComplete="name" value={values.name} onChange={set("name")} required />}
-              </Field>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label="First name" error={errors.firstName}>
+                  {(p) => <input {...p} autoComplete="given-name" value={values.firstName} onChange={set("firstName")} required />}
+                </Field>
+                <Field label="Last name" error={errors.lastName}>
+                  {(p) => <input {...p} autoComplete="family-name" value={values.lastName} onChange={set("lastName")} required />}
+                </Field>
+              </div>
               <Field label="Email address" error={errors.email}>
                 {(p) => <input {...p} type="email" autoComplete="email" value={values.email} onChange={set("email")} required />}
+              </Field>
+              <Field label="Mobile phone" error={errors.phone}>
+                {(p) => <input {...p} type="tel" autoComplete="tel" value={values.phone} onChange={set("phone")} required />}
               </Field>
               <Field label="Church name" error={errors.churchName}>
                 {(p) => <input {...p} autoComplete="organization" value={values.churchName} onChange={set("churchName")} required />}
@@ -365,15 +334,17 @@ export function ChurchActionsProvider({ children }: { children: React.ReactNode 
                   </p>
                 )}
               </fieldset>
-              <label className="flex items-start gap-3 text-sm text-slate-600">
-                <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#4F46E5]" />
-                Email me preaching development resources from PreachingHub. Unsubscribe anytime.
-              </label>
               {alert}
               <button type="submit" disabled={sending} className={`${STYLES.primary} w-full disabled:opacity-60`}>
                 {sending ? "Saving your answers…" : "See Available Times"}
               </button>
-              {consentLine}
+              <p className="text-xs leading-relaxed text-slate-500">
+                By submitting, you agree that PreachingHub can email you and contact you about your request. Unsubscribe anytime. See our{" "}
+                <a href="/privacy" target="_blank" className="underline underline-offset-2">
+                  Privacy Policy
+                </a>
+                .
+              </p>
             </form>
           )}
 
@@ -399,44 +370,12 @@ export function ChurchActionsProvider({ children }: { children: React.ReactNode 
             </div>
           )}
 
-          {(view === "training" || view === "nurture") && (
+          {view === "nurture" && (
             <div className="mt-3 space-y-4">
-              <p className="text-slate-600">
-                {view === "nurture" ? "It's the best next step while you explore. " : ""}
-                Learn the five parts of a healthy preaching team: People, Process, Practice, Progress and Partnership.
-              </p>
-              {TRAINING_URL && view === "nurture" ? (
-                <a href={TRAINING_URL} className={`${STYLES.primary} w-full`}>
-                  Watch the Training
-                </a>
-              ) : (
-                <form onSubmit={(e) => submit(e, "training")} noValidate className="space-y-4">
-                  {!TRAINING_URL && <p className="text-sm font-semibold text-slate-800">The video training is coming soon. Register and we&apos;ll email it to you when it&apos;s ready.</p>}
-                  {honeypot}
-                  <Field label="First and last name" error={errors.name}>
-                    {(p) => <input {...p} autoComplete="name" value={values.name} onChange={set("name")} required />}
-                  </Field>
-                  <Field label="Email address" error={errors.email}>
-                    {(p) => <input {...p} type="email" autoComplete="email" value={values.email} onChange={set("email")} required />}
-                  </Field>
-                  {alert}
-                  <button type="submit" disabled={sending} className={`${STYLES.primary} w-full disabled:opacity-60`}>
-                    {sending ? "Registering…" : "Send Me the Training"}
-                  </button>
-                  <p className="text-xs leading-relaxed text-slate-500">By registering you agree to get emails from PreachingHub. Unsubscribe anytime.</p>
-                </form>
-              )}
-            </div>
-          )}
-
-          {view === "registered" && (
-            <div className="mt-3 space-y-4">
-              <p className="text-slate-600">{TRAINING_URL ? "Your training is ready." : `We'll email ${values.email} when the training is ready.`}</p>
-              {TRAINING_URL && (
-                <a href={TRAINING_URL} className={`${STYLES.primary} w-full`}>
-                  Watch the Training
-                </a>
-              )}
+              <p className="text-slate-600">No pressure to invest right now. In the meantime, you or a preacher on your team can try PreachingHub free.</p>
+              <a href={SIGNUP_URL} className={`${STYLES.primary} w-full`}>
+                Try PreachingHub Free
+              </a>
             </div>
           )}
 

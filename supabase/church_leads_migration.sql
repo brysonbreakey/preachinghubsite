@@ -1,11 +1,11 @@
--- Leads from /churches (Church Partnerships): the qualification form and the Playbook training
--- registration. Written and read only with the service role key (RLS on, no policies).
+-- Leads from /churches (Church Partnerships): the strategy session form.
+-- Written and read only with the service role key (RLS on, no policies).
 create table if not exists public.church_leads (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
-  kind text not null check (kind in ('strategy', 'training')),
   name text not null,
   email text not null,
+  phone text not null,
   church_name text,
   church_website text,
   role text,
@@ -13,8 +13,7 @@ create table if not exists public.church_leads (
   challenge text,
   investment text,
   partnership text,
-  outcome text check (outcome in ('book', 'nurture', 'individual', 'training')),
-  marketing_consent boolean not null default false,
+  outcome text check (outcome in ('book', 'nurture', 'individual')),
   utm_source text,
   utm_medium text,
   utm_campaign text,

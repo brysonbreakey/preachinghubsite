@@ -46,7 +46,7 @@ export type StrategyAnswers = {
 
 /**
  * Individual preachers go to the individual offering. Anyone only looking for free resources goes
- * to the training. Everyone else books: church size, "none yet" and not being the final decision
+ * to a thank-you. Everyone else books: church size, "none yet" and not being the final decision
  * maker never disqualify.
  */
 export function routeLead({ role, investment }: Pick<StrategyAnswers, "role" | "investment">): Outcome {
@@ -75,31 +75,31 @@ export function parseAttribution(value: unknown): Attribution {
   return out;
 }
 
-export type Contact = { name: string; email: string };
+export type Contact = { firstName: string; lastName: string; name: string; email: string; phone: string };
 export type StrategyLead = Contact &
   StrategyAnswers & { churchName: string; churchWebsite: string; partnership: string | null };
 
 export type Parsed<T> = { ok: true; value: T } | { ok: false; errors: Record<string, string> };
 
-function contactErrors(body: Record<string, unknown>) {
-  const name = clean(body.name, 120);
+function parseContactFields(body: Record<string, unknown>) {
+  const firstName = clean(body.firstName, 60);
+  const lastName = clean(body.lastName, 60);
   const email = clean(body.email, 200).toLowerCase();
+  const phone = clean(body.phone, 30);
+  const digits = phone.replace(/\D/g, "").length;
   const errors: Record<string, string> = {};
-  if (name.split(/\s+/).filter(Boolean).length < 2) errors.name = "Enter your first and last name.";
+  if (!firstName) errors.firstName = "Enter your first name.";
+  if (!lastName) errors.lastName = "Enter your last name.";
   if (!EMAIL_RE.test(email)) errors.email = "Enter a valid email address.";
-  return { name, email, errors };
-}
-
-export function parseContact(body: Record<string, unknown>): Parsed<Contact> {
-  const { name, email, errors } = contactErrors(body);
-  return Object.keys(errors).length ? { ok: false, errors } : { ok: true, value: { name, email } };
+  if (digits < 7 || digits > 15 || /[^\d\s()+.\-]/.test(phone)) errors.phone = "Enter a valid mobile number.";
+  return { contact: { firstName, lastName, name: `${firstName} ${lastName}`, email, phone }, errors };
 }
 
 const pick = <T extends string>(options: readonly { value: T }[], v: unknown): T | null =>
   options.find((o) => o.value === v)?.value ?? null;
 
 export function parseStrategyLead(body: Record<string, unknown>): Parsed<StrategyLead> {
-  const { name, email, errors } = contactErrors(body);
+  const { contact, errors } = parseContactFields(body);
   const churchName = clean(body.churchName, 200);
   const churchWebsite = clean(body.churchWebsite, 300);
   const role = pick(ROLES, body.role);
@@ -118,8 +118,7 @@ export function parseStrategyLead(body: Record<string, unknown>): Parsed<Strateg
   return {
     ok: true,
     value: {
-      name,
-      email,
+      ...contact,
       churchName,
       churchWebsite,
       partnership,

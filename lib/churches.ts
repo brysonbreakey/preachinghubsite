@@ -25,6 +25,7 @@ export const EVERY_PARTNERSHIP: CardItem[] = [
   { title: "AI delivery analysis", detail: "Tone, volume, pace, filler words and body language" },
   { title: "Preaching DNA", detail: "Strengths and habits across all their sermons" },
   { title: "Sermon Builder and Pulpit Mode", detail: "Prepare, rehearse and preach in one place" },
+  { title: "Shared preaching calendar", detail: "Assign sermons, see who's up next and share notes for feedback before Sunday" },
 ];
 
 export const PARTNERSHIPS: {

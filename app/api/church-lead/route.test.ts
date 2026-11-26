@@ -21,7 +21,9 @@ const post = async (over: Record<string, unknown> = {}) => {
       method: "POST",
       headers: { "x-forwarded-for": `10.0.0.${++ip}` },
       body: JSON.stringify({
-        name: "Ann Lee",
+        firstName: "Ann",
+        lastName: "Lee",
+        phone: "555-010-2000",
         email: "ann@church.org",
         churchName: "Grace",
         role: "lead_pastor",
@@ -48,12 +50,11 @@ describe("/api/church-lead", () => {
   it("stores the answers, partnership and UTM, and gives a qualified lead the calendar", async () => {
     const r = await post();
     expect(r.body).toEqual({ ok: true, outcome: "book", bookingUrl: "https://example.test/book" });
-    expect(insert).toHaveBeenCalledWith(expect.objectContaining({ partnership: "equip", utm_source: "fb", investment: "ready", marketing_consent: false }));
-    expect(addChurchContact).not.toHaveBeenCalled();
+    expect(insert).toHaveBeenCalledWith(expect.objectContaining({ partnership: "equip", utm_source: "fb", investment: "ready", name: "Ann Lee", phone: "555-010-2000" }));
   });
-  it("adds to Kit only with consent", async () => {
-    await post({ consent: true, investment: "not_now" });
-    expect(addChurchContact).toHaveBeenCalledWith(expect.objectContaining({ tag: "church-nurture" }));
+  it("sends everyone who submits to Kit, qualified or not", async () => {
+    await post({ investment: "not_now" });
+    expect(addChurchContact).toHaveBeenCalledWith({ email: "ann@church.org", firstName: "Ann", lastName: "Lee", phone: "555-010-2000" });
   });
   it("never sends the calendar to someone who didn't qualify", async () => {
     const r = await post({ investment: "not_now" });

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ChurchActionsProvider, StrategyButton, TrainingButton } from "@/components/churches/ChurchActions";
+import { ChurchActionsProvider, StrategyButton } from "@/components/churches/ChurchActions";
 import { EVERY_PARTNERSHIP, EXTRA_LICENSE_PRICE, FAQS, PARTNERSHIPS, STARTING_PRICE, WHAT_YOU_GET } from "@/lib/churches";
 import { CHURCHES_TESTIMONIALS } from "@/lib/testimonials";
 
@@ -31,7 +31,8 @@ function Hero() {
         <StrategyButton location="hero" className="w-full sm:w-auto">
           Book a Free Strategy Session
         </StrategyButton>
-        <p className="mt-4 text-sm text-slate-500">
+        <p className="mt-4 font-semibold text-slate-700">20 minutes. You get a 90-day plan for your team, even if you never partner with us.</p>
+        <p className="mt-2 text-sm text-slate-500">
           From ${STARTING_PRICE}/month per church ·{" "}
           <a href="#pricing" className="font-semibold text-slate-700 underline underline-offset-2">
             See pricing
@@ -88,13 +89,18 @@ function WhatYouGet() {
 const STEPS = [
   { title: "Meet for 20 minutes", body: "Tell us who you're developing, whether that's a youth pastor, a campus pastor or a first-time preacher." },
   { title: "Get your plan", body: "A 90-day development plan for your team. It's yours whether or not you partner with us." },
-  { title: "Watch your preachers start growing", body: "Each month they prepare, practice, get feedback and get coached." },
+  { title: "Watch your preachers start growing", body: "A preacher can get a first coaching report the day their account is set up. Then every month they practice, get feedback and get coached." },
 ];
 
 const SAMPLE_PLAN = [
   { when: "Days 1–30", focus: "One clear main idea" },
   { when: "Days 31–60", focus: "Application that lands" },
   { when: "Days 61–90", focus: "A first Sunday morning message" },
+];
+
+const SHARE = [
+  { title: "Your part", ours: false, items: ["Choose who you're developing", "Give them chances to preach", "Decide who's ready for more"] },
+  { title: "Off your plate", ours: true, items: ["Building the development plan", "Teaching the monthly training", "Writing feedback on every sermon"] },
 ];
 
 function HowItWorks() {
@@ -125,6 +131,21 @@ function HowItWorks() {
             ))}
           </ul>
         </figure>
+      </div>
+      <div className="mt-12 grid gap-5 sm:grid-cols-2">
+        {SHARE.map((side) => (
+          <div key={side.title} className={`rounded-2xl p-6 ${side.ours ? "bg-indigo-50" : "border border-slate-200"}`}>
+            <h3 className="text-lg font-bold text-[#0f1530]">{side.title}</h3>
+            <ul className="mt-3 space-y-2 text-slate-700">
+              {side.items.map((item) => (
+                <li key={item} className="flex gap-2.5">
+                  <span aria-hidden="true" className="font-bold text-[#4F46E5]">✓</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </Section>
   );
@@ -180,7 +201,7 @@ function Pricing() {
         ))}
       </div>
       <p className="mt-8 text-center text-sm text-slate-500">
-        Extra preachers are ${EXTRA_LICENSE_PRICE}/month each. Not sure which fits? We&apos;ll help you decide on the call.
+        Need more preachers? Add them for ${EXTRA_LICENSE_PRICE}/month each instead of the usual $49. Not sure which fits? We&apos;ll help you decide on the call.
       </p>
     </Section>
   );
@@ -247,12 +268,10 @@ function FinalCta() {
   return (
     <Section id="final-cta" narrow className="bg-[#0f1530] text-center text-white">
       <h2 className="mb-4 text-3xl font-extrabold leading-tight text-balance sm:text-4xl">Your next great preacher might be leading your youth ministry right now.</h2>
-      <p className="mb-8 text-lg text-slate-300">Start with a free 20-minute session and get a plan for your team.</p>
+      <p className="mb-8 text-lg text-slate-300">Give us 20 minutes. You get a 90-day plan for your team, yours to keep whether or not you partner with us.</p>
       <StrategyButton location="final" variant="white" className="w-full sm:w-auto">
         Book a Free Strategy Session
       </StrategyButton>
-      <p className="mt-6 text-sm text-slate-400">Not ready to talk?</p>
-      <TrainingButton location="final" variant="outlineDark" className="mt-2 w-full sm:w-auto" />
     </Section>
   );
 }
