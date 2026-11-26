@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ChurchActionsProvider, StrategyButton } from "@/components/churches/ChurchActions";
-import { EVERY_PARTNERSHIP, EXTRA_LICENSE_PRICE, FAQS, PARTNERSHIPS, STARTING_PRICE, WHAT_YOU_GET } from "@/lib/churches";
+import { EVERY_PARTNERSHIP, EXTRA_LICENSE_PRICE, FAQS, FOUNDING, GUARANTEE, PARTNERSHIPS, STARTING_PRICE, WHAT_YOU_GET } from "@/lib/churches";
 import { CHURCHES_TESTIMONIALS } from "@/lib/testimonials";
 
 // One offer, said plainly: the outcome, what you get, how it starts, what it costs. If a new
@@ -182,7 +182,7 @@ function Pricing() {
               <span className="text-5xl font-extrabold tracking-tight text-[#0f1530]">${p.price}</span>
               <span className="text-slate-500">/month</span>
             </p>
-            <p className="mt-4 font-bold text-[#0f1530]">{p.preachers} preachers included</p>
+            <p className="mt-4 font-bold text-[#0f1530]">{p.preachers} preachers, plus you free</p>
             <p className="mt-1 text-sm leading-snug text-slate-500">{p.example}</p>
             {p.coaching.length > 0 && (
               <div className="mt-6 rounded-2xl bg-indigo-50 p-4">
@@ -203,6 +203,19 @@ function Pricing() {
       <p className="mt-8 text-center text-sm text-slate-500">
         Need more preachers? Add them for ${EXTRA_LICENSE_PRICE}/month each instead of the usual $49. Not sure which fits? We&apos;ll help you decide on the call.
       </p>
+      <div className="mt-12 grid gap-5 lg:grid-cols-2">
+        <div className="rounded-3xl border-2 border-[#0f1530] bg-white p-7">
+          <h3 className="text-xl font-extrabold text-[#0f1530]">Our 90-day guarantee</h3>
+          <p className="mt-3 leading-relaxed text-slate-700">{GUARANTEE}</p>
+        </div>
+        <div className="flex flex-col rounded-3xl bg-[#0f1530] p-7 text-white">
+          <h3 className="text-xl font-extrabold">Become a founding church</h3>
+          <p className="mt-3 mb-6 leading-relaxed text-slate-300">{FOUNDING}</p>
+          <StrategyButton location="founding" variant="white" className="mt-auto w-full sm:w-auto sm:self-start">
+            Apply as a Founding Church
+          </StrategyButton>
+        </div>
+      </div>
     </Section>
   );
 }

@@ -25,7 +25,6 @@ const post = async (over: Record<string, unknown> = {}) => {
         lastName: "Lee",
         phone: "555-010-2000",
         email: "ann@church.org",
-        churchName: "Grace",
         role: "lead_pastor",
         preachers: "1-2",
         challenge: "time",
@@ -54,7 +53,7 @@ describe("/api/church-lead", () => {
   });
   it("sends everyone who submits to Kit, qualified or not", async () => {
     await post({ investment: "not_now" });
-    expect(addChurchContact).toHaveBeenCalledWith({ email: "ann@church.org", firstName: "Ann", lastName: "Lee", phone: "555-010-2000" });
+    expect(addChurchContact).toHaveBeenCalledWith({ email: "ann@church.org", firstName: "Ann", lastName: "Lee", phone: "555-010-2000", tags: ["church-lead", "lead-pastor"] });
   });
   it("never sends the calendar to someone who didn't qualify", async () => {
     const r = await post({ investment: "not_now" });

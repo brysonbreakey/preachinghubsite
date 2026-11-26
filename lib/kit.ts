@@ -348,17 +348,19 @@ export async function kitUpdateSubscriberFields(id: number, fields: Record<strin
   await kitFetch(`/subscribers/${id}`, { method: 'PUT', body: JSON.stringify({ fields }) }, JOB_RETRIES)
 }
 
-/** A /churches form submission: tagged "lead-pastor" and "church-lead". */
+/** A /churches form submission. Tags come from churchTags() (lib/churchLead). */
 export async function addChurchContact({
   email,
   firstName,
   lastName,
   phone,
+  tags,
 }: {
   email: string
   firstName: string
   lastName: string
   phone: string
+  tags: string[]
 }): Promise<void> {
-  await upsertContact({ email, firstName, tags: ['lead-pastor', 'church-lead'], fields: { last_name: lastName, mobile_phone: phone } })
+  await upsertContact({ email, firstName, tags, fields: { last_name: lastName, mobile_phone: phone } })
 }

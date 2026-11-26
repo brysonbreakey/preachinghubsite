@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { resolveMx } from "dns/promises";
 import { addChurchContact } from "@/lib/kit";
-import { parseAttribution, parseStrategyLead, routeLead } from "@/lib/churchLead";
+import { churchTags, parseAttribution, parseStrategyLead, routeLead } from "@/lib/churchLead";
 import { supabaseAdmin } from "@/lib/supabase";
 
 // Spam protection: a hidden honeypot field, a minimum time on the form, a per-IP limit (per server
@@ -72,7 +72,6 @@ export async function POST(req: NextRequest) {
       name,
       email,
       phone,
-      church_name: lead.churchName,
       church_website: lead.churchWebsite || null,
       role: lead.role,
       preachers: lead.preachers,
@@ -91,7 +90,7 @@ export async function POST(req: NextRequest) {
 
   // Everyone who submits goes to Kit (the form says so). Never at the cost of the saved lead.
   try {
-    await addChurchContact({ email, firstName: lead.firstName, lastName: lead.lastName, phone });
+    await addChurchContact({ email, firstName: lead.firstName, lastName: lead.lastName, phone, tags: churchTags(lead.role) });
   } catch (err) {
     console.error("church-lead: kit failed", err);
   }

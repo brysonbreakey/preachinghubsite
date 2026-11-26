@@ -9,6 +9,7 @@ import posthog from "posthog-js";
 import { CHALLENGES, INVESTMENT, PREACHER_COUNTS, ROLES, UTM_KEYS, type Attribution, type Outcome } from "@/lib/churchLead";
 import { PARTNERSHIPS, STARTING_PRICE, type PartnershipId } from "@/lib/churches";
 import { SIGNUP_URL } from "@/lib/urls";
+import { SmsConsentNotice } from "@/components/SmsConsentNotice";
 
 const ATTRIBUTION_KEY = "ph_churches_attribution";
 
@@ -128,7 +129,7 @@ const Select = ({ options, ...props }: React.SelectHTMLAttributes<HTMLSelectElem
   </select>
 );
 
-const EMPTY = { firstName: "", lastName: "", email: "", phone: "", churchName: "", churchWebsite: "", role: "", preachers: "", challenge: "", investment: "", company_url: "" };
+const EMPTY = { firstName: "", lastName: "", email: "", phone: "", churchWebsite: "", role: "", preachers: "", challenge: "", investment: "", company_url: "" };
 
 // ─── Provider + dialog ───────────────────────────────────────────────────────
 
@@ -295,14 +296,11 @@ export function ChurchActionsProvider({ children }: { children: React.ReactNode 
                   {(p) => <input {...p} autoComplete="family-name" value={values.lastName} onChange={set("lastName")} required />}
                 </Field>
               </div>
-              <Field label="Email address" error={errors.email}>
+              <Field label="Work email" error={errors.email}>
                 {(p) => <input {...p} type="email" autoComplete="email" value={values.email} onChange={set("email")} required />}
               </Field>
               <Field label="Mobile phone" error={errors.phone}>
                 {(p) => <input {...p} type="tel" autoComplete="tel" value={values.phone} onChange={set("phone")} required />}
-              </Field>
-              <Field label="Church name" error={errors.churchName}>
-                {(p) => <input {...p} autoComplete="organization" value={values.churchName} onChange={set("churchName")} required />}
               </Field>
               <Field label="Church website" optional>
                 {(p) => <input {...p} inputMode="url" autoComplete="url" value={values.churchWebsite} onChange={set("churchWebsite")} />}
@@ -338,13 +336,7 @@ export function ChurchActionsProvider({ children }: { children: React.ReactNode 
               <button type="submit" disabled={sending} className={`${STYLES.primary} w-full disabled:opacity-60`}>
                 {sending ? "Saving your answers…" : "See Available Times"}
               </button>
-              <p className="text-xs leading-relaxed text-slate-500">
-                By submitting, you agree that PreachingHub can email you and contact you about your request. Unsubscribe anytime. See our{" "}
-                <a href="/privacy" target="_blank" className="underline underline-offset-2">
-                  Privacy Policy
-                </a>
-                .
-              </p>
+              <SmsConsentNotice buttonLabel="See Available Times" lead="We'll only email you about preaching. Unsubscribe any time." className="text-center" />
             </form>
           )}
 

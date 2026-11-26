@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseAttribution, parseStrategyLead, routeLead } from "@/lib/churchLead";
+import { churchTags, parseAttribution, parseStrategyLead, routeLead } from "@/lib/churchLead";
 import { PARTNERSHIPS, WHAT_YOU_GET } from "@/lib/churches";
 
 const good = {
@@ -7,7 +7,6 @@ const good = {
   lastName: "Lee",
   phone: "(555) 010-2000",
   email: "Ann@Church.org",
-  churchName: "Grace",
   role: "associate_pastor",
   preachers: "none",
   challenge: "time",
@@ -28,6 +27,16 @@ describe("church lead routing", () => {
   });
 });
 
+describe("church lead tags", () => {
+  it("tags each pastoral role, and everyone as a church lead", () => {
+    expect(churchTags("lead_pastor")).toEqual(["church-lead", "lead-pastor"]);
+    expect(churchTags("executive_pastor")).toEqual(["church-lead", "exec-pastor"]);
+    expect(churchTags("associate_pastor")).toEqual(["church-lead", "associate-pastor"]);
+    expect(churchTags("youth_pastor")).toEqual(["church-lead", "youth-pastor"]);
+    expect(churchTags("individual")).toEqual(["church-lead"]);
+  });
+});
+
 describe("church lead validation", () => {
   it("accepts a complete lead, website optional", () => {
     const r = parseStrategyLead(good);
@@ -35,7 +44,7 @@ describe("church lead validation", () => {
   });
   it("names every missing field", () => {
     const r = parseStrategyLead({ firstName: "Ann", phone: "call me", role: "bishop" });
-    expect(!r.ok && Object.keys(r.errors).sort()).toEqual(["challenge", "churchName", "email", "investment", "lastName", "phone", "preachers", "role"]);
+    expect(!r.ok && Object.keys(r.errors).sort()).toEqual(["challenge", "email", "investment", "lastName", "phone", "preachers", "role"]);
   });
   it("drops an unknown partnership and unknown attribution keys", () => {
     const r = parseStrategyLead({ ...good, partnership: "gold" });

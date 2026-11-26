@@ -26,6 +26,7 @@ export const EVERY_PARTNERSHIP: CardItem[] = [
   { title: "Preaching DNA", detail: "Strengths and habits across all their sermons" },
   { title: "Sermon Builder and Pulpit Mode", detail: "Prepare, rehearse and preach in one place" },
   { title: "Shared preaching calendar", detail: "Assign sermons, see who's up next and share notes for feedback before Sunday" },
+  { title: "Bonus: your own account, free", detail: "Full access for the lead pastor, on top of your preacher accounts" },
 ];
 
 export const PARTNERSHIPS: {
@@ -72,6 +73,12 @@ export const PARTNERSHIPS: {
     ],
   },
 ];
+
+export const GUARANTEE =
+  "Have your preachers attend the monthly Labs and each submit two sermons or practice runs a month for 90 days. If you don't see growth, your next month is free.";
+
+export const FOUNDING =
+  "We're looking for our first partner churches. Your monthly price stays locked for as long as you stay, and you let us share your story of developing your team.";
 
 export const FAQS: { q: string; a: string }[] = [
   { q: "Do preachers need to be preaching on Sundays?", a: "No. Youth, young adults, small groups and other ministry settings all count. You can start with just one person." },
