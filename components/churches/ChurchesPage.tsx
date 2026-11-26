@@ -73,16 +73,6 @@ function WhatYouGet() {
         <strong>Want a coach in the room too?</strong>{" "}
         Equip and Partner add private coaching on your preachers&apos; real sermons.
       </p>
-      <figure className="mt-12 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-900/10">
-        <Image
-          src="/images/churches/sermon-workspace.jpg"
-          alt="PreachingHub sermon workspace: the prep steps beside a sermon manuscript"
-          width={1800}
-          height={989}
-          sizes="(min-width: 1024px) 1024px, 100vw"
-          className="h-auto w-full"
-        />
-      </figure>
     </Section>
   );
 }
@@ -179,14 +169,21 @@ function Pricing() {
             <ul className="mb-8 space-y-3">
               <Included>
                 <strong className="text-slate-900">
-                  PreachingHub Platform access for {p.preachers} preachers{p.pastorAccount ? " + you" : ""}
+                  PreachingHub Platform access for {p.preachers} preachers
                 </strong>{" "}
                 <PlatformFeaturesLink partnership={p.id} />
               </Included>
               {p.includes.map((line) => (
                 <Included key={line}>{line}</Included>
               ))}
+              <Included>Additional seats available</Included>
             </ul>
+            {p.pastorAccount && (
+              <p className="mb-6 rounded-2xl bg-indigo-50 px-4 py-3.5 text-center leading-snug text-[#0f1530]">
+                <span className="block text-xs font-bold uppercase tracking-[0.12em] text-[#4F46E5]">Free for you</span>
+                <span className="font-bold">Your own PreachingHub account as lead pastor</span>
+              </p>
+            )}
             <StrategyButton location="pricing" partnership={p.id} variant={p.recommended ? "primary" : "outline"} className="mt-auto w-full">
               Explore {p.name}
             </StrategyButton>

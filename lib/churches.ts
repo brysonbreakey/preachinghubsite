@@ -9,7 +9,7 @@ export type PartnershipId = "develop" | "equip" | "partner";
 /** The whole offer: what every church gets, each tied to the problem it removes. */
 export const WHAT_YOU_GET = [
   { title: "A 90-day development plan", body: "Who you're developing, what each one works on, and when they preach. Your youth pastor and your first-time preacher don't need the same next step.", solves: "No more guessing where to start." },
-  { title: "A live Preaching Lab every month", body: "Training, sermon workshopping and Q&A. Your young adult pastor, associate pastor and future preachers learn side by side.", solves: "They grow without you teaching it." },
+  { title: "A group coaching call every month", body: "Training, sermon workshopping and Q&A. Your young adult pastor, associate pastor and future preachers learn side by side.", solves: "They grow without you teaching it." },
   { title: "An AI preaching coach for every preacher", body: "A coaching report on every sermon and a voice memo with the top takeaway, plus feedback on delivery and body language. Practice run on Tuesday or youth night message on Wednesday, they get coached.", solves: "You don't have to review every sermon." },
   { title: "PreachingHub for every preacher", body: "Sermon Builder, rehearsal, Pulpit Mode and Preaching DNA, which shows each person's patterns over time.", solves: "Everyone prepares the same proven way." },
 ];
@@ -26,7 +26,7 @@ export const PARTNERSHIPS: {
   includes: string[];
   recommended?: boolean;
 }[] = [
-  { id: "develop", name: "Develop", tagline: "Give your team a system.", price: 199, preachers: 3, pastorAccount: false, includes: ["A 90-day development plan", "A live Preaching Lab every month"] },
+  { id: "develop", name: "Develop", tagline: "Give your team a system.", price: 199, preachers: 3, pastorAccount: false, includes: ["A 90-day development plan", "A group coaching call every month"] },
   { id: "equip", name: "Equip", tagline: "Give your team a coach.", price: 399, preachers: 3, pastorAccount: true, includes: ["Everything in Develop", "30 minutes of private coaching every month"], recommended: true },
   {
     id: "partner",
@@ -35,12 +35,12 @@ export const PARTNERSHIPS: {
     price: 699,
     preachers: 5,
     pastorAccount: true,
-    includes: ["Everything in Develop and Equip", "60 minutes of private coaching every month, double Equip", "A quarterly strategy session with you", "A fresh 90-day plan each quarter"],
+    includes: ["Everything in Develop and Equip", "60 minutes of private coaching every month, double Equip", "A quarterly strategy session with you"],
   },
 ];
 
 export const GUARANTEE =
-  "Have your preachers attend the monthly Labs and each submit two sermons or practice runs a month for 90 days. If you don't see growth, your next month is free.";
+  "Have your preachers attend the monthly group coaching calls and each submit two sermons or practice runs a month for 90 days. If you don't see growth, your next month is free.";
 
 export const FAQS: { q: string; a: string }[] = [
   { q: "Do preachers need to be preaching on Sundays?", a: "No. Youth, young adults, small groups and other ministry settings all count. You can start with just one person." },
