@@ -127,3 +127,8 @@ export function upsertChecklistContact(contact: {
 export function upsertTryContact(contact: { phone: string; firstName: string; lastName?: string }): Promise<void> {
   return upsertContact(contact)
 }
+
+// /churches strategy form: name, phone and email, no automation field.
+export function upsertChurchContact(contact: { phone: string; firstName: string; lastName: string; email: string }): Promise<void> {
+  return upsertContact(contact)
+}

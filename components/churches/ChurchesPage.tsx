@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ChurchActionsProvider, StrategyButton } from "@/components/churches/ChurchActions";
-import { EVERY_PARTNERSHIP, EXTRA_LICENSE_PRICE, FAQS, FOUNDING, GUARANTEE, PARTNERSHIPS, STARTING_PRICE, WHAT_YOU_GET } from "@/lib/churches";
+import { EXTRA_LICENSE_PRICE, FAQS, GUARANTEE, PARTNERSHIPS, STARTING_PRICE, WHAT_YOU_GET } from "@/lib/churches";
+import { PlatformFeaturesLink } from "@/components/churches/PlatformFeatures";
 import { CHURCHES_TESTIMONIALS } from "@/lib/testimonials";
 
 // One offer, said plainly: the outcome, what you get, how it starts, what it costs. If a new
@@ -151,19 +152,12 @@ function HowItWorks() {
   );
 }
 
-function CardList({ items }: { items: { title: string; detail: string }[] }) {
+function Included({ children }: { children: React.ReactNode }) {
   return (
-    <ul className="space-y-3">
-      {items.map((item) => (
-        <li key={item.title} className="flex gap-2.5 leading-snug">
-          <span aria-hidden="true" className="font-bold text-[#4F46E5]">✓</span>
-          <span>
-            <span className="block font-semibold text-slate-900">{item.title}</span>
-            <span className="block text-sm text-slate-500">{item.detail}</span>
-          </span>
-        </li>
-      ))}
-    </ul>
+    <li className="flex gap-2.5 leading-snug text-slate-700">
+      <span aria-hidden="true" className="font-bold text-[#4F46E5]">✓</span>
+      <span>{children}</span>
+    </li>
   );
 }
 
@@ -178,22 +172,21 @@ function Pricing() {
             {p.recommended && <p className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#4F46E5] px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-white">Recommended</p>}
             <h3 className="text-lg font-extrabold uppercase tracking-wide text-[#0f1530]">{p.name}</h3>
             <p className="mt-1 text-slate-600">{p.tagline}</p>
-            <p className="mt-5">
+            <p className="mt-5 mb-6">
               <span className="text-5xl font-extrabold tracking-tight text-[#0f1530]">${p.price}</span>
               <span className="text-slate-500">/month</span>
             </p>
-            <p className="mt-4 font-bold text-[#0f1530]">{p.preachers} preachers, plus you free</p>
-            <p className="mt-1 text-sm leading-snug text-slate-500">{p.example}</p>
-            {p.coaching.length > 0 && (
-              <div className="mt-6 rounded-2xl bg-indigo-50 p-4">
-                <p className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-[#4F46E5]">A real coach in your corner</p>
-                <CardList items={p.coaching} />
-              </div>
-            )}
-            <div className="mt-6 mb-8 px-1">
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-slate-500">{p.coaching.length > 0 ? "Plus all of this" : "You get"}</p>
-              <CardList items={EVERY_PARTNERSHIP} />
-            </div>
+            <ul className="mb-8 space-y-3">
+              <Included>
+                <strong className="text-slate-900">
+                  PreachingHub Platform access for {p.preachers} preachers{p.pastorAccount ? " + you" : ""}
+                </strong>{" "}
+                <PlatformFeaturesLink partnership={p.id} />
+              </Included>
+              {p.includes.map((line) => (
+                <Included key={line}>{line}</Included>
+              ))}
+            </ul>
             <StrategyButton location="pricing" partnership={p.id} variant={p.recommended ? "primary" : "outline"} className="mt-auto w-full">
               Explore {p.name}
             </StrategyButton>
@@ -203,18 +196,9 @@ function Pricing() {
       <p className="mt-8 text-center text-sm text-slate-500">
         Need more preachers? Add them for ${EXTRA_LICENSE_PRICE}/month each instead of the usual $49. Not sure which fits? We&apos;ll help you decide on the call.
       </p>
-      <div className="mt-12 grid gap-5 lg:grid-cols-2">
-        <div className="rounded-3xl border-2 border-[#0f1530] bg-white p-7">
-          <h3 className="text-xl font-extrabold text-[#0f1530]">Our 90-day guarantee</h3>
-          <p className="mt-3 leading-relaxed text-slate-700">{GUARANTEE}</p>
-        </div>
-        <div className="flex flex-col rounded-3xl bg-[#0f1530] p-7 text-white">
-          <h3 className="text-xl font-extrabold">Become a founding church</h3>
-          <p className="mt-3 mb-6 leading-relaxed text-slate-300">{FOUNDING}</p>
-          <StrategyButton location="founding" variant="white" className="mt-auto w-full sm:w-auto sm:self-start">
-            Apply as a Founding Church
-          </StrategyButton>
-        </div>
+      <div className="mx-auto mt-12 max-w-2xl rounded-3xl border-2 border-[#0f1530] bg-white p-7 text-center">
+        <h3 className="text-xl font-extrabold text-[#0f1530]">Our 90-day guarantee</h3>
+        <p className="mt-3 leading-relaxed text-slate-700">{GUARANTEE}</p>
       </div>
     </Section>
   );

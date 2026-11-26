@@ -129,7 +129,7 @@ const Select = ({ options, ...props }: React.SelectHTMLAttributes<HTMLSelectElem
   </select>
 );
 
-const EMPTY = { firstName: "", lastName: "", email: "", phone: "", churchWebsite: "", role: "", preachers: "", challenge: "", investment: "", company_url: "" };
+const EMPTY = { firstName: "", lastName: "", email: "", phone: "", churchName: "", churchWebsite: "", role: "", preachers: "", challenge: "", investment: "", company_url: "" };
 
 // ─── Provider + dialog ───────────────────────────────────────────────────────
 
@@ -301,6 +301,9 @@ export function ChurchActionsProvider({ children }: { children: React.ReactNode 
               </Field>
               <Field label="Mobile phone" error={errors.phone}>
                 {(p) => <input {...p} type="tel" autoComplete="tel" value={values.phone} onChange={set("phone")} required />}
+              </Field>
+              <Field label="Church name" error={errors.churchName}>
+                {(p) => <input {...p} autoComplete="organization" value={values.churchName} onChange={set("churchName")} required />}
               </Field>
               <Field label="Church website" optional>
                 {(p) => <input {...p} inputMode="url" autoComplete="url" value={values.churchWebsite} onChange={set("churchWebsite")} />}

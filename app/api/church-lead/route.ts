@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { resolveMx } from "dns/promises";
+import { waitUntil } from "@vercel/functions";
+import { upsertChurchContact } from "@/lib/slicktext";
 import { addChurchContact } from "@/lib/kit";
 import { churchTags, parseAttribution, parseStrategyLead, routeLead } from "@/lib/churchLead";
 import { supabaseAdmin } from "@/lib/supabase";
@@ -72,6 +74,7 @@ export async function POST(req: NextRequest) {
       name,
       email,
       phone,
+      church_name: lead.churchName,
       church_website: lead.churchWebsite || null,
       role: lead.role,
       preachers: lead.preachers,
@@ -88,12 +91,15 @@ export async function POST(req: NextRequest) {
     return fail(500, "Something went wrong on our end. Please try again, or email support@preachinghub.com.");
   }
 
-  // Everyone who submits goes to Kit (the form says so). Never at the cost of the saved lead.
+  // Everyone who submits goes to Kit and SlickText (the form's fine print covers both). Never at the cost of the saved lead.
   try {
-    await addChurchContact({ email, firstName: lead.firstName, lastName: lead.lastName, phone, tags: churchTags(lead.role) });
+    await addChurchContact({ email, firstName: lead.firstName, lastName: lead.lastName, phone, church: lead.churchName, tags: churchTags(lead.role) });
   } catch (err) {
     console.error("church-lead: kit failed", err);
   }
+
+  // Separate from Kit, so one failing can't skip the other; it never throws.
+  waitUntil(upsertChurchContact({ phone, firstName: lead.firstName, lastName: lead.lastName, email }));
 
   // The calendar link is only sent to people who qualified.
   const bookingUrl = outcome === "book" ? process.env.STRATEGY_BOOKING_URL || DEFAULT_BOOKING_URL : null;

@@ -354,13 +354,15 @@ export async function addChurchContact({
   firstName,
   lastName,
   phone,
+  church,
   tags,
 }: {
   email: string
   firstName: string
   lastName: string
   phone: string
+  church: string
   tags: string[]
 }): Promise<void> {
-  await upsertContact({ email, firstName, tags, fields: { last_name: lastName, mobile_phone: phone } })
+  await upsertContact({ email, firstName, tags, fields: { last_name: lastName, mobile_phone: phone, church } })
 }

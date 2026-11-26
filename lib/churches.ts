@@ -14,71 +14,33 @@ export const WHAT_YOU_GET = [
   { title: "PreachingHub for every preacher", body: "Sermon Builder, rehearsal, Pulpit Mode and Preaching DNA, which shows each person's patterns over time.", solves: "Everyone prepares the same proven way." },
 ];
 
-type CardItem = { title: string; detail: string };
-
-/** Spelled out on every pricing card, so nobody has to scroll up to learn what they're buying. */
-export const EVERY_PARTNERSHIP: CardItem[] = [
-  { title: "90-day development plan", detail: "A clear next step for each preacher" },
-  { title: "Monthly live Preaching Lab", detail: "Training, sermon workshopping and Q&A" },
-  { title: "Unlimited AI coaching reports", detail: "What's working, how to grow and the top priority" },
-  { title: "Voice memo from their AI coach", detail: "The main takeaway, said out loud" },
-  { title: "AI delivery analysis", detail: "Tone, volume, pace, filler words and body language" },
-  { title: "Preaching DNA", detail: "Strengths and habits across all their sermons" },
-  { title: "Sermon Builder and Pulpit Mode", detail: "Prepare, rehearse and preach in one place" },
-  { title: "Shared preaching calendar", detail: "Assign sermons, see who's up next and share notes for feedback before Sunday" },
-  { title: "Bonus: your own account, free", detail: "Full access for the lead pastor, on top of your preacher accounts" },
-];
-
 export const PARTNERSHIPS: {
   id: PartnershipId;
   name: string;
   tagline: string;
   price: number;
   preachers: number;
-  example: string;
-  /** Human coaching and leader support on top of EVERY_PARTNERSHIP. */
-  coaching: CardItem[];
+  /** The lead pastor's own account, free. Equip and Partner only. */
+  pastorAccount: boolean;
+  /** Listed under the platform access line. */
+  includes: string[];
   recommended?: boolean;
 }[] = [
-  {
-    id: "develop",
-    name: "Develop",
-    tagline: "Give your team a system.",
-    price: 199,
-    preachers: 3,
-    example: "Say, your youth pastor, young adult pastor and one future preacher.",
-    coaching: [],
-  },
-  {
-    id: "equip",
-    name: "Equip",
-    tagline: "Give your team a coach.",
-    price: 399,
-    preachers: 3,
-    example: "Say, an associate pastor, youth pastor and emerging preacher who are getting more Sundays.",
-    coaching: [{ title: "30 minutes of private coaching monthly", detail: "On a real upcoming sermon, one preacher's growth area or the whole team" }],
-    recommended: true,
-  },
+  { id: "develop", name: "Develop", tagline: "Give your team a system.", price: 199, preachers: 3, pastorAccount: false, includes: ["A 90-day development plan", "A live Preaching Lab every month"] },
+  { id: "equip", name: "Equip", tagline: "Give your team a coach.", price: 399, preachers: 3, pastorAccount: true, includes: ["Everything in Develop", "30 minutes of private coaching every month"], recommended: true },
   {
     id: "partner",
     name: "Partner",
     tagline: "Get a partner who helps you lead it.",
     price: 699,
     preachers: 5,
-    example: "Say, campus, youth and young adult pastors plus two future preachers.",
-    coaching: [
-      { title: "60 minutes of private coaching monthly", detail: "One session or two, on real sermons and real people" },
-      { title: "Quarterly strategy session with you", detail: "Decide who's ready for what next" },
-      { title: "A fresh 90-day plan each quarter", detail: "So development doesn't stall after the first one" },
-    ],
+    pastorAccount: true,
+    includes: ["Everything in Develop and Equip", "60 minutes of private coaching every month, double Equip", "A quarterly strategy session with you", "A fresh 90-day plan each quarter"],
   },
 ];
 
 export const GUARANTEE =
   "Have your preachers attend the monthly Labs and each submit two sermons or practice runs a month for 90 days. If you don't see growth, your next month is free.";
-
-export const FOUNDING =
-  "We're looking for our first partner churches. Your monthly price stays locked for as long as you stay, and you let us share your story of developing your team.";
 
 export const FAQS: { q: string; a: string }[] = [
   { q: "Do preachers need to be preaching on Sundays?", a: "No. Youth, young adults, small groups and other ministry settings all count. You can start with just one person." },

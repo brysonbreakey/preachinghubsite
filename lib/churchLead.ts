@@ -89,7 +89,7 @@ export function parseAttribution(value: unknown): Attribution {
 
 export type Contact = { firstName: string; lastName: string; name: string; email: string; phone: string };
 export type StrategyLead = Contact &
-  StrategyAnswers & { churchWebsite: string; partnership: string | null };
+  StrategyAnswers & { churchName: string; churchWebsite: string; partnership: string | null };
 
 export type Parsed<T> = { ok: true; value: T } | { ok: false; errors: Record<string, string> };
 
@@ -112,6 +112,7 @@ const pick = <T extends string>(options: readonly { value: T }[], v: unknown): T
 
 export function parseStrategyLead(body: Record<string, unknown>): Parsed<StrategyLead> {
   const { contact, errors } = parseContactFields(body);
+  const churchName = clean(body.churchName, 200);
   const churchWebsite = clean(body.churchWebsite, 300);
   const role = pick(ROLES, body.role);
   const preachers = pick(PREACHER_COUNTS, body.preachers);
@@ -119,6 +120,7 @@ export function parseStrategyLead(body: Record<string, unknown>): Parsed<Strateg
   const investment = pick(INVESTMENT, body.investment);
   const partnership = PARTNERSHIP_IDS.find((p) => p === body.partnership) ?? null;
 
+  if (!churchName) errors.churchName = "Enter your church's name.";
   if (!role) errors.role = "Choose your role.";
   if (!preachers) errors.preachers = "Choose how many preachers.";
   if (!challenge) errors.challenge = "Choose your biggest challenge.";
@@ -129,6 +131,7 @@ export function parseStrategyLead(body: Record<string, unknown>): Parsed<Strateg
     ok: true,
     value: {
       ...contact,
+      churchName,
       churchWebsite,
       partnership,
       role: role!,

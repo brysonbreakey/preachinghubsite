@@ -3,6 +3,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const insert = vi.fn(async (_row: Record<string, unknown>) => ({ error: null as unknown }));
 const addChurchContact = vi.fn(async () => {});
 vi.mock("dns/promises", () => ({ resolveMx: async () => [{ exchange: "mx", priority: 1 }] }));
+const upsertChurchContact = vi.fn(async () => {});
+vi.mock("@vercel/functions", () => ({ waitUntil: () => {} }));
+vi.mock("@/lib/slicktext", () => ({ upsertChurchContact }));
 vi.mock("@/lib/kit", () => ({ addChurchContact }));
 vi.mock("@/lib/supabase", () => ({
   supabaseAdmin: () => ({
@@ -24,6 +27,7 @@ const post = async (over: Record<string, unknown> = {}) => {
         firstName: "Ann",
         lastName: "Lee",
         phone: "555-010-2000",
+        churchName: "Grace",
         email: "ann@church.org",
         role: "lead_pastor",
         preachers: "1-2",
@@ -53,7 +57,8 @@ describe("/api/church-lead", () => {
   });
   it("sends everyone who submits to Kit, qualified or not", async () => {
     await post({ investment: "not_now" });
-    expect(addChurchContact).toHaveBeenCalledWith({ email: "ann@church.org", firstName: "Ann", lastName: "Lee", phone: "555-010-2000", tags: ["church-lead", "lead-pastor"] });
+    expect(addChurchContact).toHaveBeenCalledWith({ email: "ann@church.org", firstName: "Ann", lastName: "Lee", phone: "555-010-2000", church: "Grace", tags: ["church-lead", "lead-pastor"] });
+    expect(upsertChurchContact).toHaveBeenCalledWith(expect.objectContaining({ phone: "555-010-2000", email: "ann@church.org" }));
   });
   it("never sends the calendar to someone who didn't qualify", async () => {
     const r = await post({ investment: "not_now" });

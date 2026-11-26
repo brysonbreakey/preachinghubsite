@@ -6,6 +6,7 @@ const good = {
   firstName: "Ann",
   lastName: "Lee",
   phone: "(555) 010-2000",
+  churchName: "Grace",
   email: "Ann@Church.org",
   role: "associate_pastor",
   preachers: "none",
@@ -44,7 +45,7 @@ describe("church lead validation", () => {
   });
   it("names every missing field", () => {
     const r = parseStrategyLead({ firstName: "Ann", phone: "call me", role: "bishop" });
-    expect(!r.ok && Object.keys(r.errors).sort()).toEqual(["challenge", "email", "investment", "lastName", "phone", "preachers", "role"]);
+    expect(!r.ok && Object.keys(r.errors).sort()).toEqual(["challenge", "churchName", "email", "investment", "lastName", "phone", "preachers", "role"]);
   });
   it("drops an unknown partnership and unknown attribution keys", () => {
     const r = parseStrategyLead({ ...good, partnership: "gold" });
@@ -58,9 +59,10 @@ describe("published pricing", () => {
     const [develop, equip, partner] = PARTNERSHIPS;
     expect(PARTNERSHIPS.map((p) => p.price)).toEqual([199, 399, 699]);
     expect(PARTNERSHIPS.map((p) => p.preachers)).toEqual([3, 3, 5]);
-    expect(develop.coaching).toEqual([]);
-    expect(equip.coaching.map((c) => c.title)).toContain("30 minutes of private coaching monthly");
-    expect(partner.coaching.map((c) => c.title)).toContain("60 minutes of private coaching monthly");
+    expect(PARTNERSHIPS.map((p) => p.pastorAccount)).toEqual([false, true, true]);
+    expect(develop.includes.join()).not.toMatch(/coaching/i);
+    expect(equip.includes.join()).toContain("30 minutes of private coaching");
+    expect(partner.includes.join()).toContain("60 minutes of private coaching");
     expect(WHAT_YOU_GET).toHaveLength(4);
   });
 });
