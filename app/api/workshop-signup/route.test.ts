@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const inserted = vi.fn();
 const updated = vi.fn();
 let matches = true;
-const addChurchContact = vi.fn<(c: { tags: string[]; church?: string }) => Promise<void>>(async () => {});
+const addChurchContact = vi.fn<(c: { tags: string[]; church?: string; churchSize?: string }) => Promise<void>>(async () => {});
 const upsertChurchContact = vi.fn(async () => {});
 vi.mock("dns/promises", () => ({ resolveMx: async () => [{ exchange: "mx", priority: 1 }] }));
 vi.mock("@vercel/functions", () => ({ waitUntil: () => {} }));
@@ -57,6 +57,7 @@ describe("/api/workshop-signup", () => {
     expect(body).toMatchObject({ next: "/workshop/watch", qualified: true });
     expect(updated).toHaveBeenCalledWith({ church_name: "Grace", role: "lead_pastor", attendance: "100-249" });
     expect(addChurchContact.mock.calls[0][0].tags).toEqual(["church-lead", "lead-pastor", "church-workshop"]);
+    expect(addChurchContact.mock.calls[0][0]).toMatchObject({ church: "Grace", churchSize: "100–249" });
     expect(inserted).not.toHaveBeenCalled();
   });
 

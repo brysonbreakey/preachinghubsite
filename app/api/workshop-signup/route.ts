@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { waitUntil } from "@vercel/functions";
 import { upsertChurchContact } from "@/lib/slicktext";
 import { addChurchContact } from "@/lib/kit";
-import { churchTags, parseAttribution, parseWorkshopContact, parseWorkshopSignup } from "@/lib/churchLead";
+import { ATTENDANCE, churchTags, parseAttribution, parseWorkshopContact, parseWorkshopSignup } from "@/lib/churchLead";
 import { supabaseAdmin } from "@/lib/supabase";
 import { hasMailServer, MIN_FILL_MS, overIpLimit } from "@/lib/leadGuard";
 
@@ -95,7 +95,7 @@ async function saveChurch(body: Record<string, unknown>, ip: string) {
     return fail(500, SAVE_FAILED);
   }
 
-  await toKit({ email: lead.email, firstName: lead.firstName, lastName: lead.lastName, phone: lead.phone, church: lead.churchName, tags: [...churchTags(lead.role), "church-workshop"] });
+  await toKit({ email: lead.email, firstName: lead.firstName, lastName: lead.lastName, phone: lead.phone, church: lead.churchName, churchSize: ATTENDANCE.find((a) => a.value === lead.attendance)!.label, tags: [...churchTags(lead.role), "church-workshop"] });
 
   // Everyone gets the video; only church leaders count as a Meta lead.
   return NextResponse.json({ ok: true, next: NEXT, qualified: lead.role !== "individual" });
