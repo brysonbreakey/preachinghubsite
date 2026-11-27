@@ -18,9 +18,17 @@ export default function Page() {
         <MetaWorkshopLead />
         <WorkshopHeader />
         <main className="mx-auto max-w-3xl px-5 pt-2 pb-10 text-center sm:px-6">
-          <h1 className="mb-6 text-3xl font-extrabold leading-[1.1] text-balance text-[#0f1530] sm:text-4xl">
+          <h1 className="mb-4 text-3xl font-extrabold leading-[1.1] text-balance text-[#0f1530] sm:text-4xl">
             {WORKSHOP_HEADLINE}
           </h1>
+          <div className="mx-auto mb-6 max-w-2xl text-left">
+            <p className="mb-2 font-bold text-[#0f1530]">In this video, you&apos;ll discover how to…</p>
+            <ul className="list-disc space-y-1 pl-5 leading-snug text-slate-700 marker:text-[#4F46E5]">
+              {WORKSHOP_DISCOVER.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </div>
           <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#0f1530] shadow-2xl shadow-slate-900/20">
             {WORKSHOP_YOUTUBE_ID ? (
               <iframe
@@ -42,14 +50,6 @@ export default function Page() {
             <StrategyButton location="workshop_watch" className="w-full sm:w-auto">
               Book a Free Strategy Session
             </StrategyButton>
-          </div>
-          <div className="mx-auto mt-10 max-w-2xl border-t border-slate-200 pt-8 text-left">
-            <h2 className="mb-4 text-xl font-extrabold text-[#0f1530]">In this video, you&apos;ll discover how to…</h2>
-            <ul className="list-disc space-y-2.5 pl-5 leading-relaxed text-slate-700 marker:text-[#4F46E5]">
-              {WORKSHOP_DISCOVER.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
           </div>
         </main>
         <WorkshopFooter />
