@@ -145,15 +145,32 @@ export function parseStrategyLead(body: Record<string, unknown>): Parsed<Strateg
 /** The /workshop opt-in: contact details plus what's needed to qualify. The rest is asked at booking. */
 export type WorkshopSignup = Contact & Pick<StrategyAnswers, "role" | "preachers"> & { churchName: string };
 
+/** One "Name" field: the first word is the first name, the rest is the last name. */
+export function splitName(name: string): { firstName: string; lastName: string } {
+  const [firstName = "", ...rest] = name.trim().split(/\s+/);
+  return { firstName, lastName: rest.join(" ") };
+}
+
+/** The workshop form sends one name; split it, and ask for both halves in one message. */
+function parseNamedContact(body: Record<string, unknown>) {
+  const { contact, errors } = parseContactFields({ ...body, ...splitName(clean(body.name, 120)) });
+  if (errors.firstName || errors.lastName) {
+    delete errors.firstName;
+    delete errors.lastName;
+    return { contact, errors: { name: "Enter your first and last name.", ...errors } as Record<string, string> };
+  }
+  return { contact, errors };
+}
+
 /** Step 1 of the opt-in, saved on its own so it's kept even if they stop there. */
 export function parseWorkshopContact(body: Record<string, unknown>): Parsed<Contact> {
-  const { contact, errors } = parseContactFields(body);
+  const { contact, errors } = parseNamedContact(body);
   if (Object.keys(errors).length) return { ok: false, errors };
   return { ok: true, value: contact };
 }
 
 export function parseWorkshopSignup(body: Record<string, unknown>): Parsed<WorkshopSignup> {
-  const { contact, errors } = parseContactFields(body);
+  const { contact, errors } = parseNamedContact(body);
   const churchName = clean(body.churchName, 200);
   const role = pick(ROLES, body.role);
   const preachers = pick(PREACHER_COUNTS, body.preachers);

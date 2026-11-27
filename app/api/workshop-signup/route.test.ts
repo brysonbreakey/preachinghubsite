@@ -31,7 +31,7 @@ const post = async (over: Record<string, unknown>) => {
     new Request("http://x/api/workshop-signup", {
       method: "POST",
       headers: { "x-forwarded-for": `10.1.0.${++ip}` },
-      body: JSON.stringify({ firstName: "Ann", lastName: "Lee", phone: "555-010-2000", email: "ann@church.org", elapsedMs: 20000, ...over }),
+      body: JSON.stringify({ name: "Ann Lee", phone: "555-010-2000", email: "ann@church.org", elapsedMs: 20000, ...over }),
     }) as never,
   );
   return { status: res.status, body: await res.json() };
@@ -68,6 +68,14 @@ describe("/api/workshop-signup", () => {
     matches = false;
     expect((await post(church)).status).toBe(500);
     expect(addChurchContact).not.toHaveBeenCalled();
+  });
+
+  it("splits the one name field, and asks for a last name if it's missing", async () => {
+    await post({ step: 1, name: "Mary  Jo Van Dyke" });
+    expect(addChurchContact.mock.calls[0][0]).toMatchObject({ firstName: "Mary", lastName: "Jo Van Dyke" });
+    const { status, body } = await post({ step: 1, name: "Ann" });
+    expect(status).toBe(400);
+    expect(body.errors).toEqual({ name: "Enter your first and last name." });
   });
 
   it("requires the qualifying answers", async () => {

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { MetaPixel } from "@/components/MetaPixel";
-import { SignupButton, SignupProvider } from "@/components/workshop/SignupFlow";
+import { OptInForm } from "@/components/workshop/OptInForm";
 import { WorkshopFooter, WorkshopHeader } from "@/components/workshop/Chrome";
 import { META_PIXEL_ID, WORKSHOP_DISCOVER, WORKSHOP_HEADLINE } from "@/lib/workshop";
 
 // Where the church ads land. Not for search: /churches is the page to find.
 export const metadata: Metadata = {
-  title: { absolute: "Free Workshop for Lead Pastors | PreachingHub" },
+  title: { absolute: "Free On-Demand Workshop | PreachingHub" },
   description: WORKSHOP_HEADLINE,
   robots: { index: false, follow: false },
 };
@@ -16,23 +16,25 @@ const accent = "font-[family-name:var(--font-lora)] italic font-normal";
 export default function Page() {
   const [before, after] = WORKSHOP_HEADLINE.split("trust");
   return (
-    <SignupProvider>
-      <div className="min-h-screen bg-[#faf8f4]">
+    <div className="min-h-screen bg-[#faf8f4]">
         <MetaPixel pixelId={META_PIXEL_ID} />
         <WorkshopHeader />
-        <main className="mx-auto max-w-3xl px-5 pt-6 pb-14 text-center sm:px-6 sm:pt-12 sm:pb-20">
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-[#4F46E5]">Free workshop for lead pastors</p>
-          <h1 className="mb-6 text-4xl font-extrabold leading-[1.08] text-balance text-[#0f1530] sm:text-5xl">
-            {before}
-            <span className={`${accent} text-[#4F46E5]`}>trust</span>
-            {after}
-          </h1>
-          <p className="mx-auto mb-5 max-w-2xl text-lg leading-relaxed text-slate-700 sm:text-xl">
-            Walk away with a practical, five-step blueprint to create a preaching growth engine in your church—even if you&apos;re starting from scratch.
-          </p>
-          <p className="mb-6 font-semibold text-slate-900">Your preaching team is one step away.</p>
-          <SignupButton className="w-full sm:w-auto" />
-          <p className="mt-4 text-sm text-slate-500">A short workshop, under 20 minutes (even faster at 1.5x speed)</p>
+        <main className="mx-auto grid max-w-5xl gap-10 px-5 py-6 sm:px-6 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-2 lg:content-center lg:items-center lg:py-12">
+          <div className="text-center lg:text-left">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-[#4F46E5]">Free on-demand workshop</p>
+            <h1 className="mb-5 text-4xl font-extrabold leading-[1.08] text-balance text-[#0f1530] sm:text-5xl">
+              {before}
+              <span className={`${accent} text-[#4F46E5]`}>trust</span>
+              {after}
+            </h1>
+            <p className="mb-4 text-lg leading-relaxed text-slate-700 sm:text-xl">
+              Walk away with a practical, five-step blueprint to create a preaching growth engine in your church—even if you&apos;re starting from scratch.
+            </p>
+            <p className="font-semibold text-slate-900">Your preaching team is one step away.</p>
+          </div>
+          <div id="signup" className="scroll-mt-6">
+            <OptInForm />
+          </div>
         </main>
         <section className="bg-white px-5 py-14 text-center sm:px-6 sm:py-20">
           <div className="mx-auto max-w-5xl">
@@ -45,11 +47,12 @@ export default function Page() {
                 </li>
               ))}
             </ul>
-            <SignupButton className="w-full sm:w-auto" />
+            <a href="#signup" className="cta-btn inline-flex w-full items-center justify-center rounded-full bg-[#4F46E5] px-7 py-4 font-bold text-white hover:bg-[#4338CA] sm:w-auto">
+              Watch the Free Workshop
+            </a>
           </div>
         </section>
         <WorkshopFooter />
-      </div>
-    </SignupProvider>
+    </div>
   );
 }
