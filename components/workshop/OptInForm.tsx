@@ -118,7 +118,7 @@ export function OptInForm() {
           {sending ? "One moment…" : step === 1 ? STEP_1_BUTTON : "Start Watching"}
         </button>
         <p className="text-center text-sm text-slate-500">
-          A short workshop, under 20 minutes
+          The workshop is under 20 minutes
           <br />
           (even faster at 1.5x speed)
         </p>

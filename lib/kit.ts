@@ -356,6 +356,7 @@ export async function addChurchContact({
   phone,
   church,
   churchSize,
+  churchWebsite,
   tags,
 }: {
   email: string
@@ -365,8 +366,9 @@ export async function addChurchContact({
   church?: string
   /** Weekly attendance, as shown on the form (Kit field "Church Size"). */
   churchSize?: string
+  churchWebsite?: string
   tags: string[]
 }): Promise<void> {
   // No church yet (workshop step 1): leave the field out so a known one isn't blanked.
-  await upsertContact({ email, firstName, tags, fields: { last_name: lastName, mobile_phone: phone, ...(church ? { church } : {}), ...(churchSize ? { church_size: churchSize } : {}) } })
+  await upsertContact({ email, firstName, tags, fields: { last_name: lastName, mobile_phone: phone, ...(church ? { church } : {}), ...(churchSize ? { church_size: churchSize } : {}), ...(churchWebsite ? { church_website: churchWebsite } : {}) } })
 }

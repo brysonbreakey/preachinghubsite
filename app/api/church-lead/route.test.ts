@@ -50,6 +50,11 @@ describe("/api/church-lead", () => {
     process.env.STRATEGY_BOOKING_URL = "https://example.test/book";
   });
 
+  it("sends the church website to Kit", async () => {
+    await post({ churchWebsite: "grace.example" });
+    expect(addChurchContact).toHaveBeenCalledWith(expect.objectContaining({ church: "Grace", churchWebsite: "grace.example" }));
+  });
+
   it("stores the answers, partnership and UTM, and gives a qualified lead the calendar", async () => {
     const r = await post();
     expect(r.body).toEqual({ ok: true, outcome: "book", bookingUrl: "https://example.test/book" });

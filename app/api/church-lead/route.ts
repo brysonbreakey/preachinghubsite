@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
 
   // Everyone who submits goes to Kit and SlickText (the form's fine print covers both). Never at the cost of the saved lead.
   try {
-    await addChurchContact({ email, firstName: lead.firstName, lastName: lead.lastName, phone, church: lead.churchName, tags: churchTags(lead.role) });
+    await addChurchContact({ email, firstName: lead.firstName, lastName: lead.lastName, phone, church: lead.churchName, churchWebsite: lead.churchWebsite, tags: churchTags(lead.role) });
   } catch (err) {
     console.error("church-lead: kit failed", err);
   }
