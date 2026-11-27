@@ -8,7 +8,7 @@ export const META_PIXEL_ID = "1749227409631509";
 
 /** What someone entered at opt-in, kept in their own browser so booking doesn't ask again. */
 export const REMEMBERED_LEAD_KEY = "ph_workshop_lead";
-export const REMEMBERED_FIELDS = ["firstName", "lastName", "email", "phone", "churchName", "role", "preachers"] as const;
+export const REMEMBERED_FIELDS = ["firstName", "lastName", "email", "phone", "churchName", "role"] as const;
 export type RememberedLead = Partial<Record<(typeof REMEMBERED_FIELDS)[number], string>>;
 
 /** One-time flag: the opt-in sets it for qualified signups, the video page fires Meta's Lead once. */

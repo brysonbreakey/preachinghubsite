@@ -345,15 +345,13 @@ export function ChurchActionsProvider({ children, useRemembered = false }: { chi
                 {(p) => <input {...p} inputMode="url" autoComplete="url" value={values.churchWebsite} onChange={set("churchWebsite")} />}
               </Field>
               {ask("role") && (
-                <>
-                  <Field label="What is your role?" error={errors.role}>
-                    {(p) => <Select {...p} options={ROLES} value={values.role} onChange={set("role")} />}
-                  </Field>
-                  <Field label="How many preachers are you currently developing or hoping to develop?" error={errors.preachers}>
-                    {(p) => <Select {...p} options={PREACHER_COUNTS} value={values.preachers} onChange={set("preachers")} />}
-                  </Field>
-                </>
+                <Field label="What is your role?" error={errors.role}>
+                  {(p) => <Select {...p} options={ROLES} value={values.role} onChange={set("role")} />}
+                </Field>
               )}
+              <Field label="How many preachers are you currently developing or hoping to develop?" error={errors.preachers}>
+                {(p) => <Select {...p} options={PREACHER_COUNTS} value={values.preachers} onChange={set("preachers")} />}
+              </Field>
               <Field label="What's your biggest preaching development challenge?" error={errors.challenge}>
                 {(p) => <Select {...p} options={CHALLENGES} value={values.challenge} onChange={set("challenge")} />}
               </Field>

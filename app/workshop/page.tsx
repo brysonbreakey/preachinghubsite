@@ -27,10 +27,9 @@ export default function Page() {
               <span className={`${accent} text-[#4F46E5]`}>trust</span>
               {after}
             </h1>
-            <p className="mb-4 text-lg leading-relaxed text-slate-700 sm:text-xl">
+            <p className="text-lg leading-relaxed text-slate-700 sm:text-xl">
               Walk away with a practical, five-step blueprint to create a preaching growth engine in your church—even if you&apos;re starting from scratch.
             </p>
-            <p className="font-semibold text-slate-900">Your preaching team is one step away.</p>
           </div>
           <div id="signup" className="scroll-mt-6">
             <OptInForm />

@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import posthog from "posthog-js";
 import { distinctId, Field, readAttribution, Select, STYLES } from "@/components/churches/ChurchActions";
 import { SmsConsentNotice } from "@/components/SmsConsentNotice";
-import { PREACHER_COUNTS, ROLES, splitName } from "@/lib/churchLead";
+import { ATTENDANCE, ROLES, splitName } from "@/lib/churchLead";
 import { saveRememberedLead, WORKSHOP_LEAD_FLAG } from "@/lib/workshop";
 
-const EMPTY = { name: "", email: "", phone: "", churchName: "", role: "", preachers: "", company_url: "" };
+const EMPTY = { name: "", email: "", phone: "", churchName: "", role: "", attendance: "", company_url: "" };
 const STEP_1_BUTTON = "Watch the Free Workshop";
 
 export function OptInForm() {
@@ -104,8 +104,8 @@ export function OptInForm() {
             <Field label="What is your role?" error={errors.role}>
               {(p) => <Select {...p} options={ROLES} value={values.role} onChange={set("role")} />}
             </Field>
-            <Field label="How many preachers are you developing or hoping to develop?" error={errors.preachers}>
-              {(p) => <Select {...p} options={PREACHER_COUNTS} value={values.preachers} onChange={set("preachers")} />}
+            <Field label="Average weekly attendance" error={errors.attendance}>
+              {(p) => <Select {...p} options={ATTENDANCE} value={values.attendance} onChange={set("attendance")} />}
             </Field>
           </>
         )}
@@ -117,7 +117,11 @@ export function OptInForm() {
         <button type="submit" disabled={sending} className={`${STYLES.primary} w-full disabled:opacity-60`}>
           {sending ? "One moment…" : step === 1 ? STEP_1_BUTTON : "Start Watching"}
         </button>
-        <p className="text-center text-sm text-slate-500">A short workshop, under 20 minutes (even faster at 1.5x speed)</p>
+        <p className="text-center text-sm text-slate-500">
+          A short workshop, under 20 minutes
+          <br />
+          (even faster at 1.5x speed)
+        </p>
       </form>
       {step === 1 && <SmsConsentNotice buttonLabel={STEP_1_BUTTON} lead="We'll only email you about preaching. Unsubscribe any time." className="mt-4 px-2 text-center" />}
     </>

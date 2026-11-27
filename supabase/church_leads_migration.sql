@@ -10,6 +10,7 @@ create table if not exists public.church_leads (
   church_website text,
   role text,
   preachers text,
+  attendance text,
   challenge text,
   investment text,
   partnership text,
@@ -24,6 +25,9 @@ create table if not exists public.church_leads (
   posthog_distinct_id text,
   booked_at timestamptz
 );
+
+-- Added for /workshop; safe to run again on an existing table.
+alter table public.church_leads add column if not exists attendance text;
 
 create index if not exists church_leads_email_idx on public.church_leads (email, created_at desc);
 

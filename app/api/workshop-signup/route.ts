@@ -84,7 +84,7 @@ async function saveChurch(body: Record<string, unknown>, ip: string) {
     // Both the id from step 1 and its email must match, so only that row can change.
     const { data, error } = await supabaseAdmin()
       .from("church_leads")
-      .update({ church_name: lead.churchName, role: lead.role, preachers: lead.preachers })
+      .update({ church_name: lead.churchName, role: lead.role, attendance: lead.attendance })
       .eq("id", leadId)
       .eq("email", lead.email)
       .select("id");

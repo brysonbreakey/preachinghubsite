@@ -34,11 +34,14 @@ export default function Page() {
               <p className="absolute inset-0 flex items-center justify-center font-semibold text-white/80">Workshop video coming soon</p>
             )}
           </div>
-          <div className="mt-8">
+          <div className="mt-10">
+            <h2 className="text-2xl font-extrabold text-balance text-[#0f1530]">Want these five steps mapped to your team?</h2>
+            <p className="mx-auto mt-2 mb-6 max-w-xl text-lg leading-relaxed text-slate-700">
+              In 20 minutes, we&apos;ll build your 90-day plan. It&apos;s yours to keep, even if you never partner with us.
+            </p>
             <StrategyButton location="workshop_watch" className="w-full sm:w-auto">
               Book a Free Strategy Session
             </StrategyButton>
-            <p className="mt-4 font-semibold text-slate-700">20 minutes. You get a 90-day plan for your team, even if you never partner with us.</p>
           </div>
           <div className="mx-auto mt-10 max-w-2xl border-t border-slate-200 pt-8 text-left">
             <h2 className="mb-4 text-xl font-extrabold text-[#0f1530]">In this video, you&apos;ll discover how to…</h2>

@@ -36,7 +36,7 @@ const post = async (over: Record<string, unknown>) => {
   );
   return { status: res.status, body: await res.json() };
 };
-const church = { step: 2, leadId: "lead-1", churchName: "Grace", role: "lead_pastor", preachers: "1-2" };
+const church = { step: 2, leadId: "lead-1", churchName: "Grace", role: "lead_pastor", attendance: "100-249" };
 
 describe("/api/workshop-signup", () => {
   beforeEach(() => {
@@ -55,7 +55,7 @@ describe("/api/workshop-signup", () => {
   it("adds the church details at step 2 and counts a church leader as a lead", async () => {
     const { body } = await post(church);
     expect(body).toMatchObject({ next: "/workshop/watch", qualified: true });
-    expect(updated).toHaveBeenCalledWith({ church_name: "Grace", role: "lead_pastor", preachers: "1-2" });
+    expect(updated).toHaveBeenCalledWith({ church_name: "Grace", role: "lead_pastor", attendance: "100-249" });
     expect(addChurchContact.mock.calls[0][0].tags).toEqual(["church-lead", "lead-pastor", "church-workshop"]);
     expect(inserted).not.toHaveBeenCalled();
   });
@@ -79,9 +79,9 @@ describe("/api/workshop-signup", () => {
   });
 
   it("requires the qualifying answers", async () => {
-    const { status, body } = await post({ ...church, role: "", preachers: "" });
+    const { status, body } = await post({ ...church, role: "", attendance: "" });
     expect(status).toBe(400);
-    expect(Object.keys(body.errors)).toEqual(["role", "preachers"]);
+    expect(Object.keys(body.errors)).toEqual(["role", "attendance"]);
     expect(updated).not.toHaveBeenCalled();
   });
 });

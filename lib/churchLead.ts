@@ -30,6 +30,15 @@ export const PREACHER_COUNTS = [
   { value: "11+", label: "11+" },
 ] as const;
 
+/** Asked at the /workshop opt-in. */
+export const ATTENDANCE = [
+  { value: "under-100", label: "Under 100" },
+  { value: "100-249", label: "100–249" },
+  { value: "250-499", label: "250–499" },
+  { value: "500-999", label: "500–999" },
+  { value: "1000+", label: "1,000+" },
+] as const;
+
 export const CHALLENGES = [
   { value: "finding", label: "Finding and developing emerging preachers" },
   { value: "standards", label: "Establishing consistent sermon preparation standards" },
@@ -143,7 +152,7 @@ export function parseStrategyLead(body: Record<string, unknown>): Parsed<Strateg
 }
 
 /** The /workshop opt-in: contact details plus what's needed to qualify. The rest is asked at booking. */
-export type WorkshopSignup = Contact & Pick<StrategyAnswers, "role" | "preachers"> & { churchName: string };
+export type WorkshopSignup = Contact & Pick<StrategyAnswers, "role"> & { churchName: string; attendance: (typeof ATTENDANCE)[number]["value"] };
 
 /** One "Name" field: the first word is the first name, the rest is the last name. */
 export function splitName(name: string): { firstName: string; lastName: string } {
@@ -173,10 +182,10 @@ export function parseWorkshopSignup(body: Record<string, unknown>): Parsed<Works
   const { contact, errors } = parseNamedContact(body);
   const churchName = clean(body.churchName, 200);
   const role = pick(ROLES, body.role);
-  const preachers = pick(PREACHER_COUNTS, body.preachers);
+  const attendance = pick(ATTENDANCE, body.attendance);
   if (!churchName) errors.churchName = "Enter your church's name.";
   if (!role) errors.role = "Choose your role.";
-  if (!preachers) errors.preachers = "Choose how many preachers.";
+  if (!attendance) errors.attendance = "Choose your weekly attendance.";
   if (Object.keys(errors).length) return { ok: false, errors };
-  return { ok: true, value: { ...contact, churchName, role: role!, preachers: preachers! } };
+  return { ok: true, value: { ...contact, churchName, role: role!, attendance: attendance! } };
 }
