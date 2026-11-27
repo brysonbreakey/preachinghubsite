@@ -54,7 +54,7 @@ function distinctId(): string | undefined {
 }
 
 const primaryBtn =
-  "inline-flex items-center justify-center gap-2 rounded-xl font-bold text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5]";
+  "inline-flex items-center justify-center gap-2 rounded-full font-bold text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5]";
 const STYLES = {
   primary: `${primaryBtn} cta-btn bg-[#4F46E5] hover:bg-[#4338CA] text-white px-7 py-4 text-base`,
   white: `${primaryBtn} cta-btn-white bg-white hover:bg-indigo-50 text-[#0f1530] px-7 py-4 text-base`,
@@ -410,7 +410,7 @@ function MobileBar({ hidden }: { hidden: boolean }) {
   if (!show || hidden) return null;
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 py-2.5 backdrop-blur sm:hidden" style={{ paddingBottom: "max(0.625rem, env(safe-area-inset-bottom))" }}>
-      <button type="button" onClick={() => openStrategy("mobile_bar")} className="w-full rounded-xl bg-[#4F46E5] py-3 text-sm font-bold text-white">
+      <button type="button" onClick={() => openStrategy("mobile_bar")} className="w-full rounded-full bg-[#4F46E5] py-3 text-sm font-bold text-white">
         Book a Free Strategy Session
       </button>
     </div>
