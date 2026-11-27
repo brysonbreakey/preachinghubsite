@@ -361,8 +361,9 @@ export async function addChurchContact({
   firstName: string
   lastName: string
   phone: string
-  church: string
+  church?: string
   tags: string[]
 }): Promise<void> {
-  await upsertContact({ email, firstName, tags, fields: { last_name: lastName, mobile_phone: phone, church } })
+  // No church yet (workshop step 1): leave the field out so a known one isn't blanked.
+  await upsertContact({ email, firstName, tags, fields: { last_name: lastName, mobile_phone: phone, ...(church ? { church } : {}) } })
 }

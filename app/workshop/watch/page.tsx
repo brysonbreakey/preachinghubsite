@@ -3,7 +3,7 @@ import { ChurchActionsProvider, StrategyButton } from "@/components/churches/Chu
 import { MetaPixel } from "@/components/MetaPixel";
 import { MetaWorkshopLead } from "@/components/workshop/MetaWorkshopLead";
 import { WorkshopFooter, WorkshopHeader } from "@/components/workshop/Chrome";
-import { META_PIXEL_ID, WORKSHOP_DISCOVER, WORKSHOP_YOUTUBE_ID } from "@/lib/workshop";
+import { META_PIXEL_ID, WORKSHOP_DISCOVER, WORKSHOP_HEADLINE, WORKSHOP_YOUTUBE_ID } from "@/lib/workshop";
 
 export const metadata: Metadata = {
   title: { absolute: "Watch the Workshop | PreachingHub" },
@@ -19,7 +19,7 @@ export default function Page() {
         <WorkshopHeader />
         <main className="mx-auto max-w-3xl px-5 pt-2 pb-10 text-center sm:px-6">
           <h1 className="mb-6 text-3xl font-extrabold leading-[1.1] text-balance text-[#0f1530] sm:text-4xl">
-            How to build a preaching team you can trust
+            {WORKSHOP_HEADLINE}
           </h1>
           <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#0f1530] shadow-2xl shadow-slate-900/20">
             {WORKSHOP_YOUTUBE_ID ? (

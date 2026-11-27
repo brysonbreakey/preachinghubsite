@@ -48,12 +48,11 @@ export function fireWorkshopLead(storage: Flags, fbq: Fbq | undefined): boolean 
   return true;
 }
 
+export const WORKSHOP_HEADLINE = "Build a preaching team you can trust, without taking hours of your time";
+
 /** What the video delivers: listed on the opt-in page and under the video. */
 export const WORKSHOP_DISCOVER = [
-  "Build a preaching team you can trust without compromising the quality of your pulpit.",
   "Identify who has preaching potential and know when they're ready for greater responsibility.",
   "Develop more preachers without adding hours of coaching and sermon review to your already busy week.",
   "Take a Sunday off with confidence, knowing your congregation is in capable hands.",
-  "Establish a shared preparation process that maintains your church's DNA without requiring you to micromanage every sermon.",
-  "Create a repeatable system that develops better preachers without everything depending on you.",
 ];

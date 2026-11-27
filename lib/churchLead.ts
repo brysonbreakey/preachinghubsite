@@ -145,6 +145,13 @@ export function parseStrategyLead(body: Record<string, unknown>): Parsed<Strateg
 /** The /workshop opt-in: contact details plus what's needed to qualify. The rest is asked at booking. */
 export type WorkshopSignup = Contact & Pick<StrategyAnswers, "role" | "preachers"> & { churchName: string };
 
+/** Step 1 of the opt-in, saved on its own so it's kept even if they stop there. */
+export function parseWorkshopContact(body: Record<string, unknown>): Parsed<Contact> {
+  const { contact, errors } = parseContactFields(body);
+  if (Object.keys(errors).length) return { ok: false, errors };
+  return { ok: true, value: contact };
+}
+
 export function parseWorkshopSignup(body: Record<string, unknown>): Parsed<WorkshopSignup> {
   const { contact, errors } = parseContactFields(body);
   const churchName = clean(body.churchName, 200);
