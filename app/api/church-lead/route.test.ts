@@ -50,6 +50,11 @@ describe("/api/church-lead", () => {
     process.env.STRATEGY_BOOKING_URL = "https://example.test/book";
   });
 
+  it("tags a qualified lead as having requested a call", async () => {
+    await post();
+    expect(addChurchContact).toHaveBeenCalledWith(expect.objectContaining({ tags: ["church-lead", "lead-pastor", "church-call-requested"] }));
+  });
+
   it("sends the church website to Kit", async () => {
     await post({ churchWebsite: "grace.example" });
     expect(addChurchContact).toHaveBeenCalledWith(expect.objectContaining({ church: "Grace", churchWebsite: "grace.example" }));
@@ -62,7 +67,7 @@ describe("/api/church-lead", () => {
   });
   it("sends everyone who submits to Kit, qualified or not", async () => {
     await post({ investment: "not_now" });
-    expect(addChurchContact).toHaveBeenCalledWith({ email: "ann@church.org", firstName: "Ann", lastName: "Lee", phone: "555-010-2000", church: "Grace", churchWebsite: "", tags: ["church-lead", "lead-pastor"] });
+    expect(addChurchContact).toHaveBeenCalledWith({ email: "ann@church.org", firstName: "Ann", lastName: "Lee", phone: "555-010-2000", church: "Grace", churchWebsite: "", tags: ["church-lead", "lead-pastor", "church-call-not-ready"] });
     expect(upsertChurchContact).toHaveBeenCalledWith(expect.objectContaining({ phone: "555-010-2000", email: "ann@church.org" }));
   });
   it("never sends the calendar to someone who didn't qualify", async () => {

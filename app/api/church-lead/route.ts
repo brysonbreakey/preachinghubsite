@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { waitUntil } from "@vercel/functions";
 import { upsertChurchContact } from "@/lib/slicktext";
 import { addChurchContact } from "@/lib/kit";
-import { churchTags, parseAttribution, parseStrategyLead, routeLead } from "@/lib/churchLead";
+import { CALL_TAGS, churchTags, parseAttribution, parseStrategyLead, routeLead } from "@/lib/churchLead";
 import { supabaseAdmin } from "@/lib/supabase";
 import { hasMailServer, MIN_FILL_MS, overIpLimit } from "@/lib/leadGuard";
 import { sendLeadEmail } from "@/lib/leadEmail";
@@ -71,7 +71,7 @@ export async function POST(req: NextRequest) {
 
   // Everyone who submits goes to Kit and SlickText (the form's fine print covers both). Never at the cost of the saved lead.
   try {
-    await addChurchContact({ email, firstName: lead.firstName, lastName: lead.lastName, phone, church: lead.churchName, churchWebsite: lead.churchWebsite, tags: churchTags(lead.role) });
+    await addChurchContact({ email, firstName: lead.firstName, lastName: lead.lastName, phone, church: lead.churchName, churchWebsite: lead.churchWebsite, tags: [...churchTags(lead.role), ...(CALL_TAGS[outcome] ? [CALL_TAGS[outcome]] : [])] });
   } catch (err) {
     console.error("church-lead: kit failed", err);
   }

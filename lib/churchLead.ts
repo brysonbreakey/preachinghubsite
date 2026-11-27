@@ -65,6 +65,9 @@ export type StrategyAnswers = {
   investment: (typeof INVESTMENT)[number]["value"];
 };
 
+/** Kit tag for what happened with the booking form. Neither means they actually picked a time. */
+export const CALL_TAGS: Partial<Record<Outcome, string>> = { book: "church-call-requested", nurture: "church-call-not-ready" };
+
 /**
  * Individual preachers go to the individual offering. Anyone only looking for free resources goes
  * to a thank-you. Everyone else books: church size, "none yet" and not being the final decision
