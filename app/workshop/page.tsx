@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { MetaPixel } from "@/components/MetaPixel";
 import { OptInForm } from "@/components/workshop/OptInForm";
 import { WorkshopFooter, WorkshopHeader } from "@/components/workshop/Chrome";
-import { META_PIXEL_ID } from "@/lib/workshop";
+import { META_PIXEL_ID, WORKSHOP_DISCOVER } from "@/lib/workshop";
 
 // Where the church ads land. Not for search: /churches is the page to find.
 export const metadata: Metadata = {
@@ -12,15 +12,6 @@ export const metadata: Metadata = {
 };
 
 const accent = "font-[family-name:var(--font-lora)] italic font-normal";
-
-const DISCOVER = [
-  "Build a preaching team you can trust without compromising the quality of your pulpit.",
-  "Identify who has preaching potential and know when they're ready for greater responsibility.",
-  "Develop more preachers without adding hours of coaching and sermon review to your already busy week.",
-  "Take a Sunday off with confidence, knowing your congregation is in capable hands.",
-  "Establish a shared preparation process that maintains your church's DNA without requiring you to micromanage every sermon.",
-  "Create a repeatable system that develops better preachers without everything depending on you.",
-];
 
 export default function Page() {
   return (
@@ -36,7 +27,7 @@ export default function Page() {
           <p className="mb-4 text-lg leading-relaxed text-slate-700 sm:text-xl">
             Walk away with a practical, five-step playbook for building a preaching team you can trust—even if you&apos;re starting from scratch.
           </p>
-          <p className="font-semibold text-slate-900">15–20 minutes. Watch it as soon as you sign up.</p>
+          <p className="font-semibold text-slate-900">Your preaching team is one step away.</p>
         </div>
         <div id="signup" className="scroll-mt-6">
           <OptInForm />
@@ -46,7 +37,7 @@ export default function Page() {
         <div className="mx-auto max-w-4xl text-center">
           <h2 className="mb-10 text-2xl font-extrabold text-balance text-[#0f1530] sm:text-3xl">In this video, you&apos;ll discover how to…</h2>
           <ul className="mb-10 grid gap-4 text-left md:grid-cols-2">
-            {DISCOVER.map((line) => (
+            {WORKSHOP_DISCOVER.map((line) => (
               <li key={line} className="flex gap-3 rounded-2xl border border-slate-200 bg-[#faf8f4] p-5 leading-relaxed text-slate-700">
                 <span aria-hidden="true" className="font-bold text-[#4F46E5]">✓</span>
                 {line}

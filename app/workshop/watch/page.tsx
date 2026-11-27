@@ -3,7 +3,7 @@ import { ChurchActionsProvider, StrategyButton } from "@/components/churches/Chu
 import { MetaPixel } from "@/components/MetaPixel";
 import { MetaWorkshopLead } from "@/components/workshop/MetaWorkshopLead";
 import { WorkshopFooter, WorkshopHeader } from "@/components/workshop/Chrome";
-import { META_PIXEL_ID, WORKSHOP_YOUTUBE_ID } from "@/lib/workshop";
+import { META_PIXEL_ID, WORKSHOP_DISCOVER, WORKSHOP_YOUTUBE_ID } from "@/lib/workshop";
 
 export const metadata: Metadata = {
   title: { absolute: "Watch the Workshop | PreachingHub" },
@@ -39,6 +39,14 @@ export default function Page() {
               Book a Free Strategy Session
             </StrategyButton>
             <p className="mt-4 font-semibold text-slate-700">20 minutes. You get a 90-day plan for your team, even if you never partner with us.</p>
+          </div>
+          <div className="mx-auto mt-10 max-w-2xl border-t border-slate-200 pt-8 text-left">
+            <h2 className="mb-4 text-xl font-extrabold text-[#0f1530]">In this video, you&apos;ll discover how to…</h2>
+            <ul className="list-disc space-y-2.5 pl-5 leading-relaxed text-slate-700 marker:text-[#4F46E5]">
+              {WORKSHOP_DISCOVER.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
           </div>
         </main>
         <WorkshopFooter />
