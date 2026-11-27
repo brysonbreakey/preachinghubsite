@@ -35,7 +35,7 @@ export const PARTNERSHIPS: {
     price: 699,
     preachers: 5,
     pastorAccount: true,
-    includes: ["Everything in Develop and Equip", "60 minutes of private coaching every month, double Equip", "A quarterly strategy session with you"],
+    includes: ["Everything in Develop and Equip", "60 minutes of private coaching every month", "A quarterly strategy session with you"],
   },
 ];
 

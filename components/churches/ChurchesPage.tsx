@@ -61,11 +61,11 @@ function WhatYouGet() {
       <h2 className={`${H2} mb-10 text-center`}>What your church gets</h2>
       <ol className="grid gap-5 md:grid-cols-2">
         {WHAT_YOU_GET.map((item, i) => (
-          <li key={item.title} className="rounded-2xl border border-slate-200 bg-white p-7">
+          <li key={item.title} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-7">
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#4F46E5] text-sm font-bold text-white">{i + 1}</span>
             <h3 className="mt-4 text-xl font-bold text-[#0f1530]">{item.title}</h3>
-            <p className="mt-2 leading-relaxed text-slate-600">{item.body}</p>
-            <p className="mt-3 font-semibold text-[#4F46E5]">{item.solves}</p>
+            <p className="mt-2 mb-5 leading-relaxed text-slate-600">{item.body}</p>
+            <p className="mt-auto rounded-xl bg-[#4F46E5] px-4 py-3.5 text-lg font-extrabold leading-snug text-white">{item.solves}</p>
           </li>
         ))}
       </ol>
@@ -179,9 +179,9 @@ function Pricing() {
               <Included>Additional seats available</Included>
             </ul>
             {p.pastorAccount && (
-              <p className="mb-6 rounded-2xl bg-indigo-50 px-4 py-3.5 text-center leading-snug text-[#0f1530]">
-                <span className="block text-xs font-bold uppercase tracking-[0.12em] text-[#4F46E5]">Free for you</span>
-                <span className="font-bold">Your own PreachingHub account as lead pastor</span>
+              <p className="mb-6 rounded-2xl bg-[#4F46E5] px-4 py-4 text-center leading-snug text-white">
+                <span className="block text-sm font-extrabold uppercase tracking-[0.12em] text-amber-300">Free for you</span>
+                <span className="text-lg font-extrabold">Your own PreachingHub account as lead pastor</span>
               </p>
             )}
             <StrategyButton location="pricing" partnership={p.id} variant={p.recommended ? "primary" : "outline"} className="mt-auto w-full">
@@ -201,8 +201,33 @@ function Pricing() {
   );
 }
 
-function Founder() {
+function Testimonials() {
   const quotes = CHURCHES_TESTIMONIALS.slice(0, 2);
+  if (quotes.length === 0) return null;
+  return (
+    <Section className="bg-white">
+      <h2 className={`${H2} mb-10 text-center`}>What preachers say about PreachingHub</h2>
+      <div className="grid gap-5 sm:grid-cols-2">
+        {quotes.map((t) => (
+          <figure key={t.name} className="flex flex-col rounded-2xl border border-slate-200 bg-[#faf8f4] p-7">
+            <blockquote className={`${accent} mb-6 text-xl leading-snug text-[#0f1530]`}>&ldquo;{t.quote}&rdquo;</blockquote>
+            <figcaption className="mt-auto flex items-center gap-3 text-sm">
+              <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full">
+                <Image src={t.photo} alt="" fill sizes="48px" className="object-cover" />
+              </span>
+              <span>
+                <span className="block font-semibold text-slate-900">{t.name}</span>
+                <span className="text-slate-500">{t.role}</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function Founder() {
   return (
     <Section className="bg-white">
       <div className="grid items-center gap-10 lg:grid-cols-2">
@@ -217,24 +242,6 @@ function Founder() {
           <figcaption className="mt-4 font-semibold text-slate-900">Bryson Breakey, Founder</figcaption>
         </figure>
       </div>
-      {quotes.length > 0 && (
-        <div className="mt-14 grid gap-8 border-t border-slate-200 pt-10 sm:grid-cols-2">
-          {quotes.map((t) => (
-            <figure key={t.name}>
-              <blockquote className={`${accent} text-lg leading-snug text-[#0f1530]`}>&ldquo;{t.quote}&rdquo;</blockquote>
-              <figcaption className="mt-3 flex items-center gap-3 text-sm">
-                <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full">
-                  <Image src={t.photo} alt="" fill sizes="40px" className="object-cover" />
-                </span>
-                <span>
-                  <span className="block font-semibold text-slate-900">{t.name}</span>
-                  <span className="text-slate-500">{t.role}</span>
-                </span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      )}
     </Section>
   );
 }
@@ -277,6 +284,7 @@ export function ChurchesPage() {
         <Hero />
         <Problem />
         <WhatYouGet />
+        <Testimonials />
         <HowItWorks />
         <Pricing />
         <Founder />
