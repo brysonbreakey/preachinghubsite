@@ -65,7 +65,7 @@ function WhatYouGet() {
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#4F46E5] text-sm font-bold text-white">{i + 1}</span>
             <h3 className="mt-4 text-xl font-bold text-[#0f1530]">{item.title}</h3>
             <p className="mt-2 leading-relaxed text-slate-600">{item.body}</p>
-            <p className="mt-3 font-semibold text-[#4F46E5]">{item.solves}</p>
+            <p className={`mt-4 ${accent} text-2xl leading-snug text-[#4F46E5]`}>{item.solves}</p>
           </li>
         ))}
       </ol>
