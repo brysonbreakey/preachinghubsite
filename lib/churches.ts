@@ -12,6 +12,7 @@ export const WHAT_YOU_GET = [
   { title: "A group coaching call every month", body: "Training, sermon workshopping and Q&A. Your young adult pastor, associate pastor and future preachers learn side by side.", solves: "They grow without you teaching it." },
   { title: "An AI preaching coach for every preacher", body: "A coaching report on every sermon and a voice memo with the top takeaway, plus feedback on delivery and body language. Practice run on Tuesday or youth night message on Wednesday, they get coached.", solves: "You don't have to review every sermon." },
   { title: "PreachingHub for every preacher", body: "Sermon Builder, rehearsal, Pulpit Mode and Preaching DNA, which shows each person's patterns over time.", solves: "Everyone prepares the same proven way." },
+  { title: "A resource library for the weeks in between", body: "Training videos, downloadable guides and research tools. Your future preacher can work on their opening tonight instead of waiting for the next call.", solves: "Growth doesn't wait for the next call." },
 ];
 
 export const PARTNERSHIPS: {
@@ -26,7 +27,7 @@ export const PARTNERSHIPS: {
   includes: string[];
   recommended?: boolean;
 }[] = [
-  { id: "develop", name: "Develop", tagline: "Give your team a system.", price: 199, preachers: 3, pastorAccount: false, includes: ["A 90-day development plan", "A group coaching call every month"] },
+  { id: "develop", name: "Develop", tagline: "Give your team a system.", price: 199, preachers: 3, pastorAccount: false, includes: ["A 90-day development plan", "A group coaching call every month", "Resource library of videos, downloads and tools"] },
   { id: "equip", name: "Equip", tagline: "Give your team a coach.", price: 399, preachers: 3, pastorAccount: true, includes: ["Everything in Develop", "30 minutes of private coaching every month"], recommended: true },
   {
     id: "partner",

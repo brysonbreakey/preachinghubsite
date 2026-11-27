@@ -63,6 +63,6 @@ describe("published pricing", () => {
     expect(develop.includes.join()).not.toMatch(/private coaching/i);
     expect(equip.includes.join()).toContain("30 minutes of private coaching");
     expect(partner.includes.join()).toContain("60 minutes of private coaching");
-    expect(WHAT_YOU_GET).toHaveLength(4);
+    expect(WHAT_YOU_GET).toHaveLength(5);
   });
 });

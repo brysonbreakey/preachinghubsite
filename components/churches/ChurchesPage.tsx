@@ -61,7 +61,7 @@ function WhatYouGet() {
       <h2 className={`${H2} mb-10 text-center`}>What your church gets</h2>
       <ol className="grid gap-5 md:grid-cols-2">
         {WHAT_YOU_GET.map((item, i) => (
-          <li key={item.title} className="rounded-2xl border border-slate-200 bg-white p-7">
+          <li key={item.title} className="rounded-2xl border border-slate-200 bg-white p-7 md:last:odd:col-span-2">
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#4F46E5] text-sm font-bold text-white">{i + 1}</span>
             <h3 className="mt-4 text-xl font-bold text-[#0f1530]">{item.title}</h3>
             <p className="mt-2 leading-relaxed text-slate-600">{item.body}</p>
@@ -78,66 +78,27 @@ function WhatYouGet() {
 }
 
 const STEPS = [
-  { title: "Meet for 20 minutes", body: "Tell us who you're developing, whether that's a youth pastor, a campus pastor or a first-time preacher." },
-  { title: "Get your plan", body: "A 90-day development plan for your team. It's yours whether or not you partner with us." },
-  { title: "Watch your preachers start growing", body: "A preacher can get a first coaching report the day their account is set up. Then every month they practice, get feedback and get coached." },
-];
-
-const SAMPLE_PLAN = [
-  { when: "Days 1–30", focus: "One clear main idea" },
-  { when: "Days 31–60", focus: "Application that lands" },
-  { when: "Days 61–90", focus: "A first Sunday morning message" },
-];
-
-const SHARE = [
-  { title: "Your part", ours: false, items: ["Choose who you're developing", "Give them chances to preach", "Decide who's ready for more"] },
-  { title: "Off your plate", ours: true, items: ["Building the development plan", "Teaching the monthly training", "Writing feedback on every sermon"] },
+  { title: "Book a 20-minute session", body: "Leave with a 90-day plan." },
+  { title: "Add your preachers", body: "Choose your partnership and we set them up." },
+  { title: "Hand off a Sunday with confidence", body: "Watch them grow, month by month." },
 ];
 
 function HowItWorks() {
   return (
-    <Section className="bg-white">
-      <h2 className={`${H2} mb-10 text-center`}>How it works</h2>
-      <div className="grid items-start gap-10 lg:grid-cols-2">
-        <ol className="space-y-7">
-          {STEPS.map((s, i) => (
-            <li key={s.title} className="flex gap-4">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#4F46E5] text-sm font-bold text-[#4F46E5]">{i + 1}</span>
-              <div>
-                <h3 className="text-lg font-bold text-[#0f1530]">{s.title}</h3>
-                <p className="mt-1 leading-relaxed text-slate-600">{s.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <figure className="rounded-2xl border border-slate-200 bg-[#faf8f4] p-6 shadow-xl shadow-slate-900/10 sm:p-8">
-          <p className="inline-block rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-amber-900">Illustrative sample</p>
-          <figcaption className="mt-3 text-xl font-extrabold tracking-tight text-[#0f1530]">90-day plan: your youth pastor</figcaption>
-          <ul className="mt-5 space-y-4">
-            {SAMPLE_PLAN.map((m) => (
-              <li key={m.when} className="border-l-2 border-[#4F46E5] pl-4">
-                <p className="text-xs font-bold uppercase tracking-[0.15em] text-slate-500">{m.when}</p>
-                <p className="font-semibold text-slate-900">{m.focus}</p>
-              </li>
-            ))}
-          </ul>
-        </figure>
-      </div>
-      <div className="mt-12 grid gap-5 sm:grid-cols-2">
-        {SHARE.map((side) => (
-          <div key={side.title} className={`rounded-2xl p-6 ${side.ours ? "bg-indigo-50" : "border border-slate-200"}`}>
-            <h3 className="text-lg font-bold text-[#0f1530]">{side.title}</h3>
-            <ul className="mt-3 space-y-2 text-slate-700">
-              {side.items.map((item) => (
-                <li key={item} className="flex gap-2.5">
-                  <span aria-hidden="true" className="font-bold text-[#4F46E5]">✓</span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
+    <Section className="bg-white text-center">
+      <h2 className={`${H2} mb-10`}>How it works</h2>
+      <ol className="mb-10 grid gap-8 md:grid-cols-3">
+        {STEPS.map((s, i) => (
+          <li key={s.title} className="flex flex-col items-center">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#4F46E5] font-bold text-[#4F46E5]">{i + 1}</span>
+            <h3 className="mt-4 text-xl font-bold text-balance text-[#0f1530]">{s.title}</h3>
+            <p className="mt-2 leading-relaxed text-slate-600">{s.body}</p>
+          </li>
         ))}
-      </div>
+      </ol>
+      <StrategyButton location="how_it_works" className="w-full sm:w-auto">
+        Book a Free Strategy Session
+      </StrategyButton>
     </Section>
   );
 }
