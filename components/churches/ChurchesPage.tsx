@@ -61,11 +61,11 @@ function WhatYouGet() {
       <h2 className={`${H2} mb-10 text-center`}>What your church gets</h2>
       <ol className="grid gap-5 md:grid-cols-2">
         {WHAT_YOU_GET.map((item, i) => (
-          <li key={item.title} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-7">
+          <li key={item.title} className="rounded-2xl border border-slate-200 bg-white p-7">
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#4F46E5] text-sm font-bold text-white">{i + 1}</span>
             <h3 className="mt-4 text-xl font-bold text-[#0f1530]">{item.title}</h3>
-            <p className="mt-2 mb-5 leading-relaxed text-slate-600">{item.body}</p>
-            <p className="mt-auto rounded-xl bg-[#4F46E5] px-4 py-3.5 text-lg font-extrabold leading-snug text-white">{item.solves}</p>
+            <p className="mt-2 leading-relaxed text-slate-600">{item.body}</p>
+            <p className="mt-3 font-semibold text-[#4F46E5]">{item.solves}</p>
           </li>
         ))}
       </ol>
@@ -179,9 +179,9 @@ function Pricing() {
               <Included>Additional seats available</Included>
             </ul>
             {p.pastorAccount && (
-              <p className="mb-6 rounded-2xl bg-[#4F46E5] px-4 py-4 text-center leading-snug text-white">
-                <span className="block text-sm font-extrabold uppercase tracking-[0.12em] text-amber-300">Free for you</span>
-                <span className="text-lg font-extrabold">Your own PreachingHub account as lead pastor</span>
+              <p className="mb-6 rounded-2xl bg-indigo-50 px-4 py-3.5 text-center leading-snug text-[#0f1530]">
+                <span className="block text-xs font-bold uppercase tracking-[0.12em] text-[#4F46E5]">Free for you</span>
+                <span className="font-bold">Your own PreachingHub account as lead pastor</span>
               </p>
             )}
             <StrategyButton location="pricing" partnership={p.id} variant={p.recommended ? "primary" : "outline"} className="mt-auto w-full">
