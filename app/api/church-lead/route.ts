@@ -5,6 +5,7 @@ import { addChurchContact } from "@/lib/kit";
 import { churchTags, parseAttribution, parseStrategyLead, routeLead } from "@/lib/churchLead";
 import { supabaseAdmin } from "@/lib/supabase";
 import { hasMailServer, MIN_FILL_MS, overIpLimit } from "@/lib/leadGuard";
+import { sendLeadEmail } from "@/lib/leadEmail";
 
 // The 20-minute strategy call schedule, in Google's long form so it can be embedded.
 // STRATEGY_BOOKING_URL overrides it.
@@ -77,6 +78,14 @@ export async function POST(req: NextRequest) {
 
   // Separate from Kit, so one failing can't skip the other; it never throws.
   waitUntil(upsertChurchContact({ phone, firstName: lead.firstName, lastName: lead.lastName, email }));
+
+  // Attendance was asked at the /workshop opt-in, so it lives on that earlier row.
+  waitUntil(
+    sendLeadEmail(lead, outcome, attribution, async () => {
+      const { data } = await supabaseAdmin().from("church_leads").select("attendance").eq("email", email).not("attendance", "is", null).order("created_at", { ascending: false }).limit(1);
+      return data?.[0]?.attendance ?? null;
+    }),
+  );
 
   // The calendar link is only sent to people who qualified.
   const bookingUrl = outcome === "book" ? process.env.STRATEGY_BOOKING_URL || DEFAULT_BOOKING_URL : null;
