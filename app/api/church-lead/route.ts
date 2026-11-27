@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
     if (error) throw error;
   } catch (err) {
     console.error("church-lead: could not save the lead", err);
-    return fail(500, "Something went wrong on our end. Please try again, or email support@preachinghub.com.");
+    return fail(500, "Something went wrong on our end. Please try again, or email bryson@preachinghub.com.");
   }
 
   // Everyone who submits goes to Kit and SlickText (the form's fine print covers both). Never at the cost of the saved lead.

@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
     if (error) throw error;
   } catch (err) {
     console.error("workshop-signup: could not save the lead", err);
-    return fail(500, "Something went wrong on our end. Please try again, or email support@preachinghub.com.");
+    return fail(500, "Something went wrong on our end. Please try again, or email bryson@preachinghub.com.");
   }
 
   try {

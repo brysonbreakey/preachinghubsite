@@ -13,7 +13,7 @@ export function Footer() {
             <a href="/pricing" className="hover:text-white transition-colors">Pricing</a>
             <a href="/teams" className="hover:text-white transition-colors">Teams</a>
             <a href="/about" className="hover:text-white transition-colors">About</a>
-            <a href="mailto:support@preachinghub.com" className="hover:text-white transition-colors">Support</a>
+            <a href="mailto:bryson@preachinghub.com" className="hover:text-white transition-colors">Support</a>
           </div>
         </div>
         <div className="border-t pt-8 flex flex-col sm:flex-row items-center justify-between gap-4" style={{ borderColor: "#1F2937" }}>

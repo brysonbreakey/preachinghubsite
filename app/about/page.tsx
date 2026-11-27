@@ -62,7 +62,7 @@ export default function AboutPage() {
               Bryson is a pastor and preaching coach. He built PreachingHub because preachers deserve the same kind of honest, specific coaching that other crafts take for granted.
             </p>
             <p className="text-slate-600 leading-relaxed">
-              Questions? Email <a href="mailto:support@preachinghub.com" className="font-semibold hover:underline" style={{ color: INDIGO }}>support@preachinghub.com</a>.
+              Questions? Email <a href="mailto:bryson@preachinghub.com" className="font-semibold hover:underline" style={{ color: INDIGO }}>bryson@preachinghub.com</a>.
             </p>
           </div>
         </div>
