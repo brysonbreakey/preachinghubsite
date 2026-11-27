@@ -10,6 +10,7 @@ import { CHALLENGES, INVESTMENT, PREACHER_COUNTS, ROLES, UTM_KEYS, type Attribut
 import { PARTNERSHIPS, STARTING_PRICE, type PartnershipId } from "@/lib/churches";
 import { SIGNUP_URL } from "@/lib/urls";
 import { SmsConsentNotice } from "@/components/SmsConsentNotice";
+import { readRememberedLead, REMEMBERED_FIELDS, REMEMBERED_LEAD_KEY } from "@/lib/workshop";
 
 const ATTRIBUTION_KEY = "ph_churches_attribution";
 
@@ -26,7 +27,7 @@ const useActions = () => {
 };
 
 /** First touch wins for the visit, so UTMs survive in-page navigation and reloads. */
-function readAttribution(): Attribution {
+export function readAttribution(): Attribution {
   try {
     const saved = sessionStorage.getItem(ATTRIBUTION_KEY);
     if (saved) return JSON.parse(saved);
@@ -45,7 +46,7 @@ function readAttribution(): Attribution {
   return out;
 }
 
-function distinctId(): string | undefined {
+export function distinctId(): string | undefined {
   try {
     return posthog.get_distinct_id();
   } catch {
@@ -55,7 +56,7 @@ function distinctId(): string | undefined {
 
 const primaryBtn =
   "inline-flex items-center justify-center gap-2 rounded-full font-bold text-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5]";
-const STYLES = {
+export const STYLES = {
   primary: `${primaryBtn} cta-btn bg-[#4F46E5] hover:bg-[#4338CA] text-white px-7 py-4 text-base`,
   white: `${primaryBtn} cta-btn-white bg-white hover:bg-indigo-50 text-[#0f1530] px-7 py-4 text-base`,
   outline: `${primaryBtn} border border-slate-300 hover:border-slate-400 bg-white text-slate-800 px-7 py-4 text-base`,
@@ -88,7 +89,7 @@ export function StrategyButton({
 const inputClass =
   "mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 text-base text-slate-900 focus:border-[#4F46E5] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 aria-[invalid=true]:border-red-500";
 
-function Field({
+export function Field({
   label,
   error,
   optional,
@@ -116,7 +117,7 @@ function Field({
   );
 }
 
-const Select = ({ options, ...props }: React.SelectHTMLAttributes<HTMLSelectElement> & { options: readonly { value: string; label: string }[] }) => (
+export const Select = ({ options, ...props }: React.SelectHTMLAttributes<HTMLSelectElement> & { options: readonly { value: string; label: string }[] }) => (
   <select {...props} required>
     <option value="" disabled>
       Choose one
@@ -133,7 +134,7 @@ const EMPTY = { firstName: "", lastName: "", email: "", phone: "", churchName: "
 
 // ─── Provider + dialog ───────────────────────────────────────────────────────
 
-export function ChurchActionsProvider({ children }: { children: React.ReactNode }) {
+export function ChurchActionsProvider({ children, useRemembered = false }: { children: React.ReactNode; /** Skip what they already gave on /workshop. */ useRemembered?: boolean }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [view, setView] = useState<View>("strategy");
   const [open, setOpen] = useState(false);
@@ -144,6 +145,9 @@ export function ChurchActionsProvider({ children }: { children: React.ReactNode 
   const [formError, setFormError] = useState("");
   const [sending, setSending] = useState(false);
   const [bookingUrl, setBookingUrl] = useState<string | null>(null);
+  // Fields already answered at opt-in, so the form leaves them out.
+  const [known, setKnown] = useState<ReadonlySet<string>>(new Set());
+  const loaded = useRef(false);
   const openedAt = useRef(0);
   const started = useRef(false);
   const titleId = useId();
@@ -158,9 +162,20 @@ export function ChurchActionsProvider({ children }: { children: React.ReactNode 
     setFormError("");
     setOpen(true);
     openedAt.current ||= Date.now();
+    if (useRemembered && !loaded.current) {
+      loaded.current = true;
+      try {
+        const saved = readRememberedLead(window.localStorage);
+        // All or nothing: a half-remembered form would be confusing.
+        if (REMEMBERED_FIELDS.every((k) => saved[k])) {
+          setValues((v) => ({ ...v, ...saved }));
+          setKnown(new Set(REMEMBERED_FIELDS));
+        }
+      } catch {}
+    }
     const dialog = dialogRef.current;
     if (dialog && !dialog.open) dialog.showModal();
-  }, []);
+  }, [useRemembered]);
 
   const openStrategy = useCallback(
     (location: string, chosen?: PartnershipId) => {
@@ -211,6 +226,8 @@ export function ChurchActionsProvider({ children }: { children: React.ReactNode 
       const data = await res.json().catch(() => null);
       if (!res.ok) {
         setErrors(data?.errors ?? {});
+        // A problem with a remembered answer: show every field so it can be fixed.
+        if (Object.keys(data?.errors ?? {}).some((k) => known.has(k))) setKnown(new Set());
         setFormError(data?.error ?? "Something went wrong on our end. Please try again.");
         return;
       }
@@ -229,6 +246,15 @@ export function ChurchActionsProvider({ children }: { children: React.ReactNode 
       setSending(false);
     }
   }
+
+  function startOver() {
+    try {
+      window.localStorage.removeItem(REMEMBERED_LEAD_KEY);
+    } catch {}
+    setKnown(new Set());
+    setValues(EMPTY);
+  }
+  const ask = (key: string) => !known.has(key);
 
   const chosenName = PARTNERSHIPS.find((p) => p.id === partnership)?.name;
   const heading: Record<View, string> = {
@@ -286,34 +312,48 @@ export function ChurchActionsProvider({ children }: { children: React.ReactNode 
           {view === "strategy" && (
             <form onSubmit={submit} noValidate className="mt-2 space-y-4">
               <p className="text-slate-600">This helps us prepare for your strategy session and make our time together as valuable as possible.</p>
+              {known.size > 0 && (
+                <p className="rounded-lg bg-slate-50 px-3.5 py-2.5 text-sm text-slate-600">
+                  Booking as <strong className="text-slate-900">{values.firstName} {values.lastName}</strong> ({values.email}).{" "}
+                  <button type="button" onClick={startOver} className="font-semibold underline underline-offset-2">Not you?</button>
+                </p>
+              )}
               {chosenName && <p className="text-sm font-semibold text-[#4F46E5]">Interested in: {chosenName}. You don&apos;t have to decide yet.</p>}
               {honeypot}
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="First name" error={errors.firstName}>
-                  {(p) => <input {...p} autoComplete="given-name" value={values.firstName} onChange={set("firstName")} required />}
-                </Field>
-                <Field label="Last name" error={errors.lastName}>
-                  {(p) => <input {...p} autoComplete="family-name" value={values.lastName} onChange={set("lastName")} required />}
-                </Field>
-              </div>
-              <Field label="Work email" error={errors.email}>
-                {(p) => <input {...p} type="email" autoComplete="email" value={values.email} onChange={set("email")} required />}
-              </Field>
-              <Field label="Mobile phone" error={errors.phone}>
-                {(p) => <input {...p} type="tel" autoComplete="tel" value={values.phone} onChange={set("phone")} required />}
-              </Field>
-              <Field label="Church name" error={errors.churchName}>
-                {(p) => <input {...p} autoComplete="organization" value={values.churchName} onChange={set("churchName")} required />}
-              </Field>
+              {ask("firstName") && (
+                <>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <Field label="First name" error={errors.firstName}>
+                      {(p) => <input {...p} autoComplete="given-name" value={values.firstName} onChange={set("firstName")} required />}
+                    </Field>
+                    <Field label="Last name" error={errors.lastName}>
+                      {(p) => <input {...p} autoComplete="family-name" value={values.lastName} onChange={set("lastName")} required />}
+                    </Field>
+                  </div>
+                  <Field label="Work email" error={errors.email}>
+                    {(p) => <input {...p} type="email" autoComplete="email" value={values.email} onChange={set("email")} required />}
+                  </Field>
+                  <Field label="Mobile phone" error={errors.phone}>
+                    {(p) => <input {...p} type="tel" autoComplete="tel" value={values.phone} onChange={set("phone")} required />}
+                  </Field>
+                  <Field label="Church name" error={errors.churchName}>
+                    {(p) => <input {...p} autoComplete="organization" value={values.churchName} onChange={set("churchName")} required />}
+                  </Field>
+                </>
+              )}
               <Field label="Church website" optional>
                 {(p) => <input {...p} inputMode="url" autoComplete="url" value={values.churchWebsite} onChange={set("churchWebsite")} />}
               </Field>
-              <Field label="What is your role?" error={errors.role}>
-                {(p) => <Select {...p} options={ROLES} value={values.role} onChange={set("role")} />}
-              </Field>
-              <Field label="How many preachers are you currently developing or hoping to develop?" error={errors.preachers}>
-                {(p) => <Select {...p} options={PREACHER_COUNTS} value={values.preachers} onChange={set("preachers")} />}
-              </Field>
+              {ask("role") && (
+                <>
+                  <Field label="What is your role?" error={errors.role}>
+                    {(p) => <Select {...p} options={ROLES} value={values.role} onChange={set("role")} />}
+                  </Field>
+                  <Field label="How many preachers are you currently developing or hoping to develop?" error={errors.preachers}>
+                    {(p) => <Select {...p} options={PREACHER_COUNTS} value={values.preachers} onChange={set("preachers")} />}
+                  </Field>
+                </>
+              )}
               <Field label="What's your biggest preaching development challenge?" error={errors.challenge}>
                 {(p) => <Select {...p} options={CHALLENGES} value={values.challenge} onChange={set("challenge")} />}
               </Field>

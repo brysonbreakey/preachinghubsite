@@ -13,6 +13,6 @@ export default function SitePopup() {
   const pathname = usePathname();
   useEffect(() => setBf(isBlackFridayNow()), []);
   // No individual-offer popups on the church partnerships page: it sells something else to a pastor.
-  if (bf === null || pathname === "/churches") return null;
+  if (bf === null || pathname === "/churches" || pathname.startsWith("/workshop")) return null;
   return bf ? <BlackFridayPopup /> : <EvaluationPopup />;
 }

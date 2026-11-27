@@ -1,39 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-import { resolveMx } from "dns/promises";
 import { waitUntil } from "@vercel/functions";
 import { upsertChurchContact } from "@/lib/slicktext";
 import { addChurchContact } from "@/lib/kit";
 import { churchTags, parseAttribution, parseStrategyLead, routeLead } from "@/lib/churchLead";
 import { supabaseAdmin } from "@/lib/supabase";
+import { hasMailServer, MIN_FILL_MS, overIpLimit } from "@/lib/leadGuard";
 
-// Spam protection: a hidden honeypot field, a minimum time on the form, a per-IP limit (per server
-// instance, so best effort) and a per-email limit checked in the database.
-const MIN_FILL_MS = 3000;
 // The 20-minute strategy call schedule, in Google's long form so it can be embedded.
 // STRATEGY_BOOKING_URL overrides it.
 const DEFAULT_BOOKING_URL =
   "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1a4wYhW_fGhkBHXkZGJGl0G2tuXvqRtNg-zcbKLMYLRjJC292oAAl5snwT39mMDZkpECdp42Wk";
-const IP_LIMIT = 8;
-const IP_WINDOW_MS = 10 * 60 * 1000;
 const EMAIL_LIMIT_PER_HOUR = 4;
-const hits = new Map<string, number[]>();
-
-function overIpLimit(ip: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < IP_WINDOW_MS);
-  recent.push(now);
-  hits.set(ip, recent);
-  if (hits.size > 5000) hits.clear();
-  return recent.length > IP_LIMIT;
-}
-
-async function hasMailServer(email: string): Promise<boolean> {
-  try {
-    return (await resolveMx(email.split("@")[1])).length > 0;
-  } catch {
-    return false;
-  }
-}
 
 const fail = (status: number, error: string, errors?: Record<string, string>) =>
   NextResponse.json({ error, ...(errors ? { errors } : {}) }, { status });

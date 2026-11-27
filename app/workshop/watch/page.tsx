@@ -1,0 +1,48 @@
+import type { Metadata } from "next";
+import { ChurchActionsProvider, StrategyButton } from "@/components/churches/ChurchActions";
+import { MetaPixel } from "@/components/MetaPixel";
+import { MetaWorkshopLead } from "@/components/workshop/MetaWorkshopLead";
+import { WorkshopFooter, WorkshopHeader } from "@/components/workshop/Chrome";
+import { META_PIXEL_ID, WORKSHOP_YOUTUBE_ID } from "@/lib/workshop";
+
+export const metadata: Metadata = {
+  title: { absolute: "Watch the Workshop | PreachingHub" },
+  robots: { index: false, follow: false },
+};
+
+export default function Page() {
+  return (
+    <ChurchActionsProvider useRemembered>
+      <div className="min-h-screen bg-[#faf8f4]">
+        <MetaPixel pixelId={META_PIXEL_ID} />
+        <MetaWorkshopLead />
+        <WorkshopHeader />
+        <main className="mx-auto max-w-3xl px-5 pt-2 pb-10 text-center sm:px-6">
+          <h1 className="mb-6 text-3xl font-extrabold leading-[1.1] text-balance text-[#0f1530] sm:text-4xl">
+            How to build a preaching team you can trust
+          </h1>
+          <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#0f1530] shadow-2xl shadow-slate-900/20">
+            {WORKSHOP_YOUTUBE_ID ? (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${WORKSHOP_YOUTUBE_ID}?rel=0&modestbranding=1&playsinline=1`}
+                title="Workshop video"
+                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                allowFullScreen
+                className="absolute inset-0 h-full w-full"
+              />
+            ) : (
+              <p className="absolute inset-0 flex items-center justify-center font-semibold text-white/80">Workshop video coming soon</p>
+            )}
+          </div>
+          <div className="mt-8">
+            <StrategyButton location="workshop_watch" className="w-full sm:w-auto">
+              Book a Free Strategy Session
+            </StrategyButton>
+            <p className="mt-4 font-semibold text-slate-700">20 minutes. You get a 90-day plan for your team, even if you never partner with us.</p>
+          </div>
+        </main>
+        <WorkshopFooter />
+      </div>
+    </ChurchActionsProvider>
+  );
+}

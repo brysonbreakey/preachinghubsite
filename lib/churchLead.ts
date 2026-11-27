@@ -141,3 +141,18 @@ export function parseStrategyLead(body: Record<string, unknown>): Parsed<Strateg
     },
   };
 }
+
+/** The /workshop opt-in: contact details plus what's needed to qualify. The rest is asked at booking. */
+export type WorkshopSignup = Contact & Pick<StrategyAnswers, "role" | "preachers"> & { churchName: string };
+
+export function parseWorkshopSignup(body: Record<string, unknown>): Parsed<WorkshopSignup> {
+  const { contact, errors } = parseContactFields(body);
+  const churchName = clean(body.churchName, 200);
+  const role = pick(ROLES, body.role);
+  const preachers = pick(PREACHER_COUNTS, body.preachers);
+  if (!churchName) errors.churchName = "Enter your church's name.";
+  if (!role) errors.role = "Choose your role.";
+  if (!preachers) errors.preachers = "Choose how many preachers.";
+  if (Object.keys(errors).length) return { ok: false, errors };
+  return { ok: true, value: { ...contact, churchName, role: role!, preachers: preachers! } };
+}
