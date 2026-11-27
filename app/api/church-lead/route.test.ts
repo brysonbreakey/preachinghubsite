@@ -62,7 +62,7 @@ describe("/api/church-lead", () => {
   });
   it("sends everyone who submits to Kit, qualified or not", async () => {
     await post({ investment: "not_now" });
-    expect(addChurchContact).toHaveBeenCalledWith({ email: "ann@church.org", firstName: "Ann", lastName: "Lee", phone: "555-010-2000", church: "Grace", tags: ["church-lead", "lead-pastor"] });
+    expect(addChurchContact).toHaveBeenCalledWith({ email: "ann@church.org", firstName: "Ann", lastName: "Lee", phone: "555-010-2000", church: "Grace", churchWebsite: "", tags: ["church-lead", "lead-pastor"] });
     expect(upsertChurchContact).toHaveBeenCalledWith(expect.objectContaining({ phone: "555-010-2000", email: "ann@church.org" }));
   });
   it("never sends the calendar to someone who didn't qualify", async () => {
