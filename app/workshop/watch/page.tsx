@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ChurchActionsProvider, StrategyButton } from "@/components/churches/ChurchActions";
 import { MetaPixel } from "@/components/MetaPixel";
+import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { MetaWorkshopLead } from "@/components/workshop/MetaWorkshopLead";
 import { WorkshopFooter, WorkshopHeader } from "@/components/workshop/Chrome";
 import { META_PIXEL_ID, WORKSHOP_DISCOVER, WORKSHOP_HEADLINE, WORKSHOP_YOUTUBE_ID } from "@/lib/workshop";
@@ -34,13 +35,7 @@ export default function Page() {
           </div>
           <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#0f1530] shadow-2xl shadow-slate-900/20">
             {WORKSHOP_YOUTUBE_ID ? (
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${WORKSHOP_YOUTUBE_ID}?rel=0&modestbranding=1&playsinline=1`}
-                title="Workshop video"
-                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                allowFullScreen
-                className="absolute inset-0 h-full w-full"
-              />
+              <YouTubeEmbed id={WORKSHOP_YOUTUBE_ID} title="Workshop video" />
             ) : (
               <p className="absolute inset-0 flex items-center justify-center font-semibold text-white/80">Workshop video coming soon</p>
             )}
