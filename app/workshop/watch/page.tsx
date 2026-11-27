@@ -23,9 +23,12 @@ export default function Page() {
           </h1>
           <div className="mx-auto mb-6 max-w-2xl text-left">
             <p className="mb-2 font-bold text-[#0f1530]">In this video, you&apos;ll discover how to…</p>
-            <ul className="list-disc space-y-1 pl-5 leading-snug text-slate-700 marker:text-[#4F46E5]">
+            <ul className="space-y-1.5 leading-snug text-slate-700">
               {WORKSHOP_DISCOVER.map((line) => (
-                <li key={line}>{line}</li>
+                <li key={line} className="flex gap-2.5">
+                  <span aria-hidden="true" className="font-bold text-[#4F46E5]">✓</span>
+                  {line}
+                </li>
               ))}
             </ul>
           </div>
