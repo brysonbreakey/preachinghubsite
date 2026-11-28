@@ -11,7 +11,7 @@ export const WHAT_YOU_GET = [
   { title: "A 90-day development plan", body: "Who you're developing, what each one works on, and when they preach. Your youth pastor and your first-time preacher don't need the same next step.", solves: "No more guessing where to start." },
   { title: "PreachingHub for every preacher", body: "Sermon Builder, rehearsal, Pulpit Mode and Preaching DNA, which shows each person's patterns over time.", solves: "Everyone prepares the same proven way." },
   { title: "A group coaching call every month", body: "Training, sermon workshopping and Q&A. Your young adult pastor, associate pastor and future preachers learn side by side.", solves: "They grow without you teaching it." },
-  { title: "Feedback on every sermon, before and after", body: "Our expert-trained AI coach reviews the practice run before they preach and the message after. They get a written coaching report, a voice memo with the top takeaway, and feedback on delivery and body language.", solves: "You don't have to review every sermon." },
+  { title: "Feedback on every sermon, before and after", body: "Our expert-trained AI coach reviews the preacher's notes before they preach and watches the message after. They get a written coaching report, a voice memo with the top takeaway, and actionable feedback on everything from content, pace, volume, and more.", solves: "You don't have to review every sermon." },
   { title: "A resource library for the weeks in between", body: "Training videos, downloadable guides and research tools. Your future preacher can work on their opening tonight instead of waiting for the next call.", solves: "Growth doesn't wait for the next call." },
 ];
 
