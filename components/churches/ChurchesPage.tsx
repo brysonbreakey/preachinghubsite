@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ChurchActionsProvider, StrategyButton } from "@/components/churches/ChurchActions";
 import { EXTRA_LICENSE_PRICE, FAQS, GUARANTEE, PARTNERSHIPS, STARTING_PRICE, WHAT_YOU_GET } from "@/lib/churches";
+import { TileIcon } from "@/components/churches/TileIcon";
 import { PlatformFeaturesLink } from "@/components/churches/PlatformFeatures";
 import { CHURCHES_TESTIMONIALS } from "@/lib/testimonials";
 
@@ -59,16 +60,16 @@ function WhatYouGet() {
   return (
     <Section className="bg-[#f3f4f8]">
       <h2 className={`${H2} mb-10 text-center`}>What your church gets</h2>
-      <ol className="grid gap-5 md:grid-cols-2">
-        {WHAT_YOU_GET.map((item, i) => (
+      <ul className="grid gap-5 md:grid-cols-2">
+        {WHAT_YOU_GET.map((item) => (
           <li key={item.title} className="rounded-2xl border border-slate-200 bg-white p-7 md:last:odd:col-span-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#4F46E5] text-sm font-bold text-white">{i + 1}</span>
+            <TileIcon name={item.icon} />
             <h3 className="mt-4 text-xl font-bold text-[#0f1530]">{item.title}</h3>
             <p className="mt-2 leading-relaxed text-slate-600">{item.body}</p>
             <p className={`mt-4 ${accent} text-2xl leading-snug text-[#4F46E5]`}>{item.solves}</p>
           </li>
         ))}
-      </ol>
+      </ul>
       <p className="mt-6 text-center text-slate-700">
         <strong>Want a coach in the room too?</strong>{" "}
         Equip and Partner add private coaching on your preachers&apos; real sermons.
