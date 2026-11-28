@@ -57,9 +57,10 @@ describe("church lead validation", () => {
 describe("published pricing", () => {
   it("keeps the prices, preacher counts and coaching minutes", () => {
     const [develop, equip, partner] = PARTNERSHIPS;
-    expect(PARTNERSHIPS.map((p) => p.price)).toEqual([199, 399, 699]);
-    expect(PARTNERSHIPS.map((p) => p.preachers)).toEqual([3, 3, 5]);
+    expect(PARTNERSHIPS.map((p) => p.price)).toEqual([149, 299, 599]);
+    expect(PARTNERSHIPS.map((p) => p.preachers)).toEqual([2, 3, 5]);
     expect(PARTNERSHIPS.map((p) => p.pastorAccount)).toEqual([false, true, true]);
+    expect(develop.founding?.price).toBe(129);
     expect(develop.includes.join()).not.toMatch(/private coaching/i);
     expect(equip.includes.join()).toContain("30 minutes of private coaching");
     expect(partner.includes.join()).toContain("60 minutes of private coaching");

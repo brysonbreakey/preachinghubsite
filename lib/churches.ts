@@ -1,7 +1,7 @@
 // Content for /churches (Church Partnerships). Prices, coaching minutes and license counts live
 // here only, so the cards and FAQ can't drift apart. Keep this page short: one offer, said plainly.
 
-export const STARTING_PRICE = 199;
+export const STARTING_PRICE = 149;
 export const EXTRA_LICENSE_PRICE = 39;
 
 export type PartnershipId = "develop" | "equip" | "partner";
@@ -25,15 +25,17 @@ export const PARTNERSHIPS: {
   pastorAccount: boolean;
   /** Listed under the platform access line. */
   includes: string[];
+  /** A limited launch rate. Delete it once the spots are filled. */
+  founding?: { price: number; churches: string };
   recommended?: boolean;
 }[] = [
-  { id: "develop", name: "Develop", tagline: "Give your team a system.", price: 199, preachers: 3, pastorAccount: false, includes: ["A 90-day development plan", "A group coaching call every month", "Resource library of videos, downloads and tools"] },
-  { id: "equip", name: "Equip", tagline: "Give your team a coach.", price: 399, preachers: 3, pastorAccount: true, includes: ["Everything in Develop", "30 minutes of private coaching every month"], recommended: true },
+  { id: "develop", name: "Develop", tagline: "Give your team a system.", price: 149, preachers: 2, pastorAccount: false, founding: { price: 129, churches: "five" }, includes: ["Complete Preaching Team Blueprint", "Preaching assessments and development plans", "Full training and resource library", "Monthly live group coaching"] },
+  { id: "equip", name: "Equip", tagline: "Give your team a coach.", price: 299, preachers: 3, pastorAccount: true, includes: ["Everything in Develop", "30 minutes of private coaching every month"], recommended: true },
   {
     id: "partner",
     name: "Partner",
     tagline: "Get a partner who helps you lead it.",
-    price: 699,
+    price: 599,
     preachers: 5,
     pastorAccount: true,
     includes: ["Everything in Develop and Equip", "60 minutes of private coaching every month", "A quarterly strategy session with you"],

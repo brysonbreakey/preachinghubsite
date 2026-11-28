@@ -123,10 +123,22 @@ function Pricing() {
             {p.recommended && <p className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#4F46E5] px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-white">Recommended</p>}
             <h3 className="text-lg font-extrabold uppercase tracking-wide text-[#0f1530]">{p.name}</h3>
             <p className="mt-1 text-slate-600">{p.tagline}</p>
-            <p className="mt-5 mb-6">
-              <span className="text-5xl font-extrabold tracking-tight text-[#0f1530]">${p.price}</span>
+            {p.founding && <p className="mt-5 text-xs font-bold uppercase tracking-[0.12em] text-[#4F46E5]">Founding church offer</p>}
+            <p className={p.founding ? "mt-2" : "mt-5 mb-6"}>
+              <span className="text-5xl font-extrabold tracking-tight text-[#0f1530]">${p.founding?.price ?? p.price}</span>
               <span className="text-slate-500">/month</span>
+              {p.founding && (
+                <s className="ml-2.5 text-lg text-slate-400">
+                  <span className="sr-only">Regular price </span>${p.price}/month
+                </s>
+              )}
             </p>
+            {p.founding && (
+              <p className="mt-2 mb-6 leading-snug">
+                <span className="block font-bold text-emerald-700">Save ${(p.price - p.founding.price) * 12} every year</span>
+                <span className="text-sm text-slate-500">Available to the first {p.founding.churches} founding churches.</span>
+              </p>
+            )}
             <ul className="mb-8 space-y-3">
               <Included>
                 <strong className="text-slate-900">
@@ -137,7 +149,8 @@ function Pricing() {
               {p.includes.map((line) => (
                 <Included key={line}>{line}</Included>
               ))}
-              <Included>Additional seats available</Included>
+              <Included>Additional seats for ${EXTRA_LICENSE_PRICE}/month</Included>
+              {p.founding && <Included>Founding member rate locked in while subscribed</Included>}
             </ul>
             {p.pastorAccount && (
               <p className="mb-6 rounded-2xl bg-indigo-50 px-4 py-3.5 text-center leading-snug text-[#0f1530]">
