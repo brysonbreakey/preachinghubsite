@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { churchTags, parseAttribution, parseStrategyLead, routeLead } from "@/lib/churchLead";
-import { PARTNERSHIPS, WHAT_YOU_GET } from "@/lib/churches";
+import { PARTNERSHIPS, STARTING_PRICE, WHAT_YOU_GET } from "@/lib/churches";
 
 const good = {
   firstName: "Ann",
@@ -61,6 +61,7 @@ describe("published pricing", () => {
     expect(PARTNERSHIPS.map((p) => p.preachers)).toEqual([2, 3, 5]);
     expect(PARTNERSHIPS.map((p) => p.pastorAccount)).toEqual([false, true, true]);
     expect(develop.founding?.price).toBe(129);
+    expect(STARTING_PRICE).toBe(129);
     expect(develop.includes.join()).not.toMatch(/private coaching/i);
     expect(equip.includes.join()).toContain("30 minutes of private coaching");
     expect(partner.includes.join()).toContain("60 minutes of private coaching");

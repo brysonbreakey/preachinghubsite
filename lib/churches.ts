@@ -3,7 +3,6 @@
 
 import type { TileIconName } from "@/components/churches/TileIcon";
 
-export const STARTING_PRICE = 149;
 export const EXTRA_LICENSE_PRICE = 39;
 
 export type PartnershipId = "develop" | "equip" | "partner";
@@ -43,6 +42,9 @@ export const PARTNERSHIPS: {
     includes: ["Everything in Develop and Equip", "60 minutes of private coaching every month", "A quarterly strategy session with you"],
   },
 ];
+
+/** The lowest price on offer today. It returns to the regular price when the founding offer is deleted. */
+export const STARTING_PRICE = PARTNERSHIPS[0].founding?.price ?? PARTNERSHIPS[0].price;
 
 export const GUARANTEE =
   "Have your preachers attend the monthly group coaching calls and each submit two sermons or practice runs a month for 90 days. If you don't see growth, your next month is free.";
