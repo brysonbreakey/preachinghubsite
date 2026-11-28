@@ -30,7 +30,7 @@ export const PARTNERSHIPS: {
   /** A limited launch rate. Delete it once the spots are filled. */
   founding?: { price: number; churches: string };
 }[] = [
-  { id: "develop", name: "Develop", tagline: "Give your team a system.", price: 149, preachers: 2, pastorAccount: false, founding: { price: 129, churches: "five" }, includes: ["Complete Preaching Team Blueprint", "Preaching assessments and development plans", "Full training and resource library", "Monthly live group coaching"] },
+  { id: "develop", name: "Develop", tagline: "Give your team a system.", price: 149, preachers: 2, pastorAccount: false, founding: { price: 129, churches: "ten" }, includes: ["Complete Preaching Team Blueprint", "Preaching assessments and development plans", "Full training and resource library", "Monthly live group coaching"] },
   { id: "equip", name: "Equip", tagline: "Give your team a coach.", price: 299, preachers: 3, pastorAccount: true, includes: ["Everything in Develop", "30 minutes of private coaching every month"] },
   {
     id: "partner",
