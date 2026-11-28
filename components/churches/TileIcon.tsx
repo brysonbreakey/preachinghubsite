@@ -14,7 +14,7 @@ export type TileIconName = keyof typeof PATHS | "preachinghub";
 
 export function TileIcon({ name }: { name: TileIconName }) {
   return (
-    <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#4F46E5] text-white">
+    <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-full bg-[#4F46E5] text-white">
       {name === "preachinghub" ? (
         <PHMark size={24} color="currentColor" />
       ) : (
