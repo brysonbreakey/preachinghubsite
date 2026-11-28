@@ -12,6 +12,7 @@ export const WHAT_YOU_GET = [
   { title: "PreachingHub for every preacher", body: "Sermon Builder, rehearsal, Pulpit Mode and Preaching DNA, which shows each person's patterns over time.", solves: "Everyone prepares the same proven way." },
   { title: "A group coaching call every month", body: "Training, sermon workshopping and Q&A. Your young adult pastor, associate pastor and future preachers learn side by side.", solves: "They grow without you teaching it." },
   { title: "Feedback on every sermon, before and after", body: "Our expert-trained AI coach reviews the preacher's notes before they preach and watches the message after. They get a written coaching report, a voice memo with the top takeaway, and actionable feedback on everything from content, pace, volume, and more.", solves: "You don't have to review every sermon." },
+  { title: "A shared preaching calendar", body: "See who's preaching, when and on what. Assign a message, and your preacher can share their notes with you for feedback before Sunday.", solves: "No more Saturday surprises." },
   { title: "A resource library for the weeks in between", body: "Training videos, downloadable guides and research tools. Your future preacher can work on their opening tonight instead of waiting for the next call.", solves: "Growth doesn't wait for the next call." },
 ];
 
