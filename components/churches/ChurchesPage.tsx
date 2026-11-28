@@ -119,12 +119,11 @@ function Pricing() {
       <p className="mt-3 mb-12 text-center text-slate-600">Per church, billed monthly. No long-term contract.</p>
       <div className="grid items-stretch gap-6 lg:grid-cols-3">
         {PARTNERSHIPS.map((p) => (
-          <article key={p.id} aria-label={`${p.name} partnership`} className={`relative flex flex-col rounded-3xl bg-white p-7 ${p.recommended ? "border-2 border-[#4F46E5] shadow-2xl shadow-indigo-200/60" : "border border-slate-200"}`}>
-            {p.recommended && <p className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#4F46E5] px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-white">Recommended</p>}
+          <article key={p.id} aria-label={`${p.name} partnership`} className={`relative flex flex-col rounded-3xl bg-white p-7 ${p.founding ? "border-2 border-[#4F46E5] shadow-2xl shadow-indigo-200/60" : "border border-slate-200"}`}>
+            {p.founding && <p className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#4F46E5] px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-white">Founding church offer</p>}
             <h3 className="text-lg font-extrabold uppercase tracking-wide text-[#0f1530]">{p.name}</h3>
             <p className="mt-1 text-slate-600">{p.tagline}</p>
-            {p.founding && <p className="mt-5 text-xs font-bold uppercase tracking-[0.12em] text-[#4F46E5]">Founding church offer</p>}
-            <p className={p.founding ? "mt-2" : "mt-5 mb-6"}>
+            <p className={p.founding ? "mt-5" : "mt-5 mb-6"}>
               <span className="text-5xl font-extrabold tracking-tight text-[#0f1530]">${p.founding?.price ?? p.price}</span>
               <span className="text-slate-500">/month</span>
               {p.founding && (
@@ -158,7 +157,7 @@ function Pricing() {
                 <span className="font-bold">Your own PreachingHub account as lead pastor</span>
               </p>
             )}
-            <StrategyButton location="pricing" partnership={p.id} variant={p.recommended ? "primary" : "outline"} className="mt-auto w-full">
+            <StrategyButton location="pricing" partnership={p.id} variant={p.founding ? "primary" : "outline"} className="mt-auto w-full">
               Explore {p.name}
             </StrategyButton>
           </article>
