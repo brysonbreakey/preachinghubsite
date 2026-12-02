@@ -4,6 +4,8 @@
 import type { TileIconName } from "@/components/churches/TileIcon";
 
 export const EXTRA_LICENSE_PRICE = 39;
+/** Listed on every partnership, right under the platform access line. */
+export const ONBOARDING_CALL = "Team onboarding call";
 
 export type PartnershipId = "develop" | "equip" | "partner";
 

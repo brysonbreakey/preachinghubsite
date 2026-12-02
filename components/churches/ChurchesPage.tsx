@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ChurchActionsProvider, StrategyButton } from "@/components/churches/ChurchActions";
-import { EXTRA_LICENSE_PRICE, FAQS, GUARANTEE, PARTNERSHIPS, STARTING_PRICE, WHAT_YOU_GET } from "@/lib/churches";
+import { EXTRA_LICENSE_PRICE, FAQS, GUARANTEE, ONBOARDING_CALL, PARTNERSHIPS, STARTING_PRICE, WHAT_YOU_GET } from "@/lib/churches";
 import { TileIcon } from "@/components/churches/TileIcon";
 import { PlatformFeaturesLink } from "@/components/churches/PlatformFeatures";
 import { CHURCHES_TESTIMONIALS } from "@/lib/testimonials";
@@ -146,6 +146,7 @@ function Pricing() {
                 </strong>{" "}
                 <PlatformFeaturesLink partnership={p.id} />
               </Included>
+              <Included>{ONBOARDING_CALL}</Included>
               {p.includes.map((line) => (
                 <Included key={line}>{line}</Included>
               ))}
