@@ -61,8 +61,9 @@ export type Outcome = "book" | "nurture" | "individual";
 export type StrategyAnswers = {
   role: (typeof ROLES)[number]["value"];
   preachers: (typeof PREACHER_COUNTS)[number]["value"];
-  challenge: (typeof CHALLENGES)[number]["value"];
-  investment: (typeof INVESTMENT)[number]["value"];
+  /** No longer asked on the form (Dec 2026); kept so older answers still parse and route. */
+  challenge: (typeof CHALLENGES)[number]["value"] | null;
+  investment: (typeof INVESTMENT)[number]["value"] | null;
 };
 
 /** Kit tag for what happened with the booking form. Neither means they actually picked a time. */
@@ -135,8 +136,6 @@ export function parseStrategyLead(body: Record<string, unknown>): Parsed<Strateg
   if (!churchName) errors.churchName = "Enter your church's name.";
   if (!role) errors.role = "Choose your role.";
   if (!preachers) errors.preachers = "Choose how many preachers.";
-  if (!challenge) errors.challenge = "Choose your biggest challenge.";
-  if (!investment) errors.investment = "Choose the option that fits.";
   if (Object.keys(errors).length) return { ok: false, errors };
 
   return {
@@ -148,8 +147,8 @@ export function parseStrategyLead(body: Record<string, unknown>): Parsed<Strateg
       partnership,
       role: role!,
       preachers: preachers!,
-      challenge: challenge!,
-      investment: investment!,
+      challenge,
+      investment,
     },
   };
 }

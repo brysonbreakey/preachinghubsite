@@ -45,7 +45,7 @@ describe("church lead validation", () => {
   });
   it("names every missing field", () => {
     const r = parseStrategyLead({ firstName: "Ann", phone: "call me", role: "bishop" });
-    expect(!r.ok && Object.keys(r.errors).sort()).toEqual(["challenge", "churchName", "email", "investment", "lastName", "phone", "preachers", "role"]);
+    expect(!r.ok && Object.keys(r.errors).sort()).toEqual(["churchName", "email", "lastName", "phone", "preachers", "role"]);
   });
   it("drops an unknown partnership and unknown attribution keys", () => {
     const r = parseStrategyLead({ ...good, partnership: "gold" });
@@ -66,5 +66,15 @@ describe("published pricing", () => {
     expect(equip.includes.join()).toContain("30 minutes of private coaching");
     expect(partner.includes.join()).toContain("60 minutes of private coaching");
     expect(WHAT_YOU_GET).toHaveLength(6);
+  });
+});
+
+describe("booking form without the challenge and investment questions", () => {
+  it("accepts a lead that skips them and sends it to the calendar", () => {
+    const { challenge, investment, ...rest } = good;
+    void challenge; void investment;
+    const r = parseStrategyLead(rest);
+    expect(r.ok && [r.value.challenge, r.value.investment]).toEqual([null, null]);
+    expect(r.ok && routeLead(r.value)).toBe("book");
   });
 });

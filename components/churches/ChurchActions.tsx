@@ -6,8 +6,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState } from "react";
 import posthog from "posthog-js";
-import { CHALLENGES, INVESTMENT, PREACHER_COUNTS, ROLES, UTM_KEYS, type Attribution, type Outcome } from "@/lib/churchLead";
-import { PARTNERSHIPS, STARTING_PRICE, type PartnershipId } from "@/lib/churches";
+import { PREACHER_COUNTS, ROLES, UTM_KEYS, type Attribution, type Outcome } from "@/lib/churchLead";
+import { PARTNERSHIPS, type PartnershipId } from "@/lib/churches";
 import { SIGNUP_URL } from "@/lib/urls";
 import { SmsConsentNotice } from "@/components/SmsConsentNotice";
 import { readRememberedLead, REMEMBERED_FIELDS, REMEMBERED_LEAD_KEY } from "@/lib/workshop";
@@ -130,7 +130,7 @@ export const Select = ({ options, ...props }: React.SelectHTMLAttributes<HTMLSel
   </select>
 );
 
-const EMPTY = { firstName: "", lastName: "", email: "", phone: "", churchName: "", churchWebsite: "", role: "", preachers: "", challenge: "", investment: "", company_url: "" };
+const EMPTY = { firstName: "", lastName: "", email: "", phone: "", churchName: "", churchWebsite: "", role: "", preachers: "", company_url: "" };
 
 // ─── Provider + dialog ───────────────────────────────────────────────────────
 
@@ -352,27 +352,6 @@ export function ChurchActionsProvider({ children, useRemembered = false }: { chi
               <Field label="How many preachers are you currently developing or hoping to develop?" error={errors.preachers}>
                 {(p) => <Select {...p} options={PREACHER_COUNTS} value={values.preachers} onChange={set("preachers")} />}
               </Field>
-              <Field label="What's your biggest preaching development challenge?" error={errors.challenge}>
-                {(p) => <Select {...p} options={CHALLENGES} value={values.challenge} onChange={set("challenge")} />}
-              </Field>
-              <fieldset aria-describedby={errors.investment ? "investment-error" : undefined}>
-                <legend className="text-sm font-semibold text-slate-800">
-                  Church partnerships start at ${STARTING_PRICE}/month. If we identify the right solution, is your church in a position to invest in preaching development?
-                </legend>
-                <div className="mt-2 space-y-2">
-                  {INVESTMENT.map((o) => (
-                    <label key={o.value} className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 px-3.5 py-3 text-sm text-slate-700 has-[:checked]:border-[#4F46E5] has-[:checked]:bg-indigo-50">
-                      <input type="radio" name="investment" value={o.value} checked={values.investment === o.value} onChange={set("investment")} className="mt-0.5 h-4 w-4 accent-[#4F46E5]" />
-                      {o.label}
-                    </label>
-                  ))}
-                </div>
-                {errors.investment && (
-                  <p id="investment-error" className="mt-1 text-sm text-red-600">
-                    {errors.investment}
-                  </p>
-                )}
-              </fieldset>
               {alert}
               <button type="submit" disabled={sending} className={`${STYLES.primary} w-full disabled:opacity-60`}>
                 {sending ? "Saving your answers…" : "See Available Times"}
