@@ -6,7 +6,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState } from "react";
 import posthog from "posthog-js";
-import { PREACHER_COUNTS, ROLES, UTM_KEYS, type Attribution, type Outcome } from "@/lib/churchLead";
+import { ROLES, UTM_KEYS, type Attribution, type Outcome } from "@/lib/churchLead";
 import { PARTNERSHIPS, type PartnershipId } from "@/lib/churches";
 import { SIGNUP_URL } from "@/lib/urls";
 import { SmsConsentNotice } from "@/components/SmsConsentNotice";
@@ -130,7 +130,7 @@ export const Select = ({ options, ...props }: React.SelectHTMLAttributes<HTMLSel
   </select>
 );
 
-const EMPTY = { firstName: "", lastName: "", email: "", phone: "", churchName: "", churchWebsite: "", role: "", preachers: "", company_url: "" };
+const EMPTY = { firstName: "", lastName: "", email: "", phone: "", churchName: "", churchWebsite: "", role: "", company_url: "" };
 
 // ─── Provider + dialog ───────────────────────────────────────────────────────
 
@@ -349,9 +349,6 @@ export function ChurchActionsProvider({ children, useRemembered = false }: { chi
                   {(p) => <Select {...p} options={ROLES} value={values.role} onChange={set("role")} />}
                 </Field>
               )}
-              <Field label="How many preachers are you currently developing or hoping to develop?" error={errors.preachers}>
-                {(p) => <Select {...p} options={PREACHER_COUNTS} value={values.preachers} onChange={set("preachers")} />}
-              </Field>
               {alert}
               <button type="submit" disabled={sending} className={`${STYLES.primary} w-full disabled:opacity-60`}>
                 {sending ? "Saving your answers…" : "See Available Times"}

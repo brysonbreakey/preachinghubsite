@@ -45,7 +45,7 @@ describe("church lead validation", () => {
   });
   it("names every missing field", () => {
     const r = parseStrategyLead({ firstName: "Ann", phone: "call me", role: "bishop" });
-    expect(!r.ok && Object.keys(r.errors).sort()).toEqual(["churchName", "email", "lastName", "phone", "preachers", "role"]);
+    expect(!r.ok && Object.keys(r.errors).sort()).toEqual(["churchName", "email", "lastName", "phone", "role"]);
   });
   it("drops an unknown partnership and unknown attribution keys", () => {
     const r = parseStrategyLead({ ...good, partnership: "gold" });
@@ -69,12 +69,12 @@ describe("published pricing", () => {
   });
 });
 
-describe("booking form without the challenge and investment questions", () => {
+describe("booking form without the preachers, challenge and investment questions", () => {
   it("accepts a lead that skips them and sends it to the calendar", () => {
-    const { challenge, investment, ...rest } = good;
-    void challenge; void investment;
+    const { preachers, challenge, investment, ...rest } = good;
+    void preachers; void challenge; void investment;
     const r = parseStrategyLead(rest);
-    expect(r.ok && [r.value.challenge, r.value.investment]).toEqual([null, null]);
+    expect(r.ok && [r.value.preachers, r.value.challenge, r.value.investment]).toEqual([null, null, null]);
     expect(r.ok && routeLead(r.value)).toBe("book");
   });
 });

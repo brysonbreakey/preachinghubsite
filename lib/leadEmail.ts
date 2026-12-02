@@ -1,6 +1,6 @@
 // Emails the founder a summary each time someone fills in the strategy session form.
 // Sent through Resend's API; without RESEND_API_KEY it logs and does nothing.
-import { ATTENDANCE, PREACHER_COUNTS, ROLES, type Attribution, type Outcome, type StrategyLead } from "@/lib/churchLead";
+import { ATTENDANCE, ROLES, type Attribution, type Outcome, type StrategyLead } from "@/lib/churchLead";
 
 const TO = "bryson@preachinghub.com";
 const FROM = "PreachingHub <noreply@preachinghub.com>";
@@ -25,7 +25,6 @@ export function leadSummary(lead: StrategyLead, outcome: Outcome, attribution: A
     ["Website", lead.churchWebsite],
     ["Weekly attendance", label(ATTENDANCE, attendance)],
     ["Role", label(ROLES, lead.role)],
-    ["Preachers developing", label(PREACHER_COUNTS, lead.preachers)],
     ["Interested in", lead.partnership],
     ["Came in on", attribution.landing_page],
     ["Ad source", [attribution.utm_source, attribution.utm_campaign, attribution.utm_content].filter(Boolean).join(" / ")],

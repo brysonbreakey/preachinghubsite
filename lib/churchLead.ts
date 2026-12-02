@@ -60,8 +60,8 @@ export type Outcome = "book" | "nurture" | "individual";
 
 export type StrategyAnswers = {
   role: (typeof ROLES)[number]["value"];
-  preachers: (typeof PREACHER_COUNTS)[number]["value"];
   /** No longer asked on the form (Dec 2026); kept so older answers still parse and route. */
+  preachers: (typeof PREACHER_COUNTS)[number]["value"] | null;
   challenge: (typeof CHALLENGES)[number]["value"] | null;
   investment: (typeof INVESTMENT)[number]["value"] | null;
 };
@@ -135,7 +135,6 @@ export function parseStrategyLead(body: Record<string, unknown>): Parsed<Strateg
 
   if (!churchName) errors.churchName = "Enter your church's name.";
   if (!role) errors.role = "Choose your role.";
-  if (!preachers) errors.preachers = "Choose how many preachers.";
   if (Object.keys(errors).length) return { ok: false, errors };
 
   return {
@@ -146,7 +145,7 @@ export function parseStrategyLead(body: Record<string, unknown>): Parsed<Strateg
       churchWebsite,
       partnership,
       role: role!,
-      preachers: preachers!,
+      preachers,
       challenge,
       investment,
     },
