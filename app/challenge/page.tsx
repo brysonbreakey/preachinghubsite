@@ -1,34 +1,34 @@
 import type { Metadata } from "next";
-import { ChallengeRoute } from "@/components/challenge/ChallengeRoute";
+import { Plus_Jakarta_Sans, Lora } from "next/font/google";
+import { ChallengeEnded } from "@/components/challenge/ChallengeEnded";
+import { getKickoffCalendar } from "@/lib/challengeRun";
 import { getCohort } from "@/lib/challengeCohort";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { rangeLabel } = await getCohort();
-  return {
-  title: { absolute: "7-Day Preaching Growth Challenge | PreachingHub" },
-  description:
-    "Become a more confident, clear, and impactful preacher in 7 days. Personalized training, practical exercises, AI coaching access, and a growth plan. Free, no card required.",
-  alternates: { canonical: "/challenge" },
-  // The share image is /challenge-og-free.png (evergreen: no dates).
-  openGraph: {
-    title: "7-Day Preaching Growth Challenge | PreachingHub",
-    description: `Become a more confident, clear, and impactful preacher in 7 days. A free 7-day challenge, ${rangeLabel}. 15 minutes a day, no card required.`,
-    url: "/challenge",
-    images: [{ url: "/challenge-og-free.png", width: 1200, height: 630, alt: "Free 7-Day Preaching Growth Challenge: 15 minutes a day, no card required" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "7-Day Preaching Growth Challenge | PreachingHub",
-    description: `Become a more confident, clear, and impactful preacher in 7 days. A free 7-day challenge, ${rangeLabel}. No card required.`,
-    images: ["/challenge-og-free.png"],
-  },
-  };
-}
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-jakarta" });
+const lora = Lora({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-lora" });
 
-// Enrollment closes at a set time and the countdown runs to the kickoff, so never serve a cached
-// copy: the page is rendered per request with the server's clock (see lib/challenge.ts).
+const title = "7-Day Preaching Growth Challenge | PreachingHub";
+const description = "The 7-Day Preaching Growth Challenge has ended. Join the waitlist to hear when it runs again.";
+
+export const metadata: Metadata = {
+  title: { absolute: title },
+  description,
+  alternates: { canonical: "/challenge" },
+  openGraph: { title, description, url: "/challenge", images: [{ url: "/challenge-og-free.png", width: 1200, height: 630, alt: "7-Day Preaching Growth Challenge" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/challenge-og-free.png"] },
+};
+
+// The challenge is between runs, so /challenge says it has ended and offers the waitlist. For the
+// next run, render <ChallengeRoute variant="landing" searchParams={searchParams} /> here again
+// (see git history for the full page's metadata).
 export const dynamic = "force-dynamic";
 
-export default function Page({ searchParams }: { searchParams: Promise<{ now?: string; from?: string }> }) {
-  return <ChallengeRoute variant="landing" searchParams={searchParams} />;
+export default async function Page({ searchParams }: { searchParams: Promise<{ from?: string }> }) {
+  const { from } = await searchParams;
+  const [cohort, calendar] = await Promise.all([getCohort(), getKickoffCalendar()]);
+  return (
+    <div className={`${jakarta.variable} ${lora.variable}`}>
+      <ChallengeEnded cohort={cohort} calendar={calendar} fromChecklist={from === "checklist"} />
+    </div>
+  );
 }
