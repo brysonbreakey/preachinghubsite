@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { nextPageFor, parsePreachFrequency } from "./preachFrequency";
 
 describe("preach frequency routing", () => {
-  it("most weeks goes to the thank-you page (Meta Pixel); monthly and occasionally go to /challenge", () => {
+  it("most weeks goes to the thank-you page (Meta Pixel); monthly and occasionally go there without it", () => {
     expect(nextPageFor("most_weeks")).toBe("/checklist/thank-you");
-    expect(nextPageFor("monthly")).toBe("/challenge?from=checklist");
-    expect(nextPageFor("occasionally")).toBe("/challenge?from=checklist");
+    expect(nextPageFor("monthly")).toBe("/checklist/thank-you?preaches=less_often");
+    expect(nextPageFor("occasionally")).toBe("/checklist/thank-you?preaches=less_often");
   });
   it("no answer (an old cached form) keeps the old behavior", () => {
     expect(nextPageFor(null)).toBe("/checklist/thank-you");

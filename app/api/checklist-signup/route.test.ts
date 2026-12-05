@@ -49,7 +49,7 @@ describe("/api/checklist-signup: How often do you preach?", () => {
     for (const f of ["monthly", "occasionally"]) {
       addChecklistContact.mockClear();
       const r = await post({ preach_frequency: f });
-      expect(r.body).toEqual({ ok: true, next: "/challenge?from=checklist", qualified: false });
+      expect(r.body).toEqual({ ok: true, next: "/checklist/thank-you?preaches=less_often", qualified: false });
       expect(addChecklistContact).toHaveBeenCalledWith(expect.objectContaining({ regularPreacher: false }));
     }
   });
@@ -64,7 +64,7 @@ describe("/api/checklist-signup: How often do you preach?", () => {
     expect(a.body).toEqual({ ok: true, next: "/checklist/thank-you", qualified: false }); // not a new lead: no second Meta conversion
     expect(tagRegularPreacher).toHaveBeenCalledTimes(1);
     const b = await post({ preach_frequency: "monthly" });
-    expect(b.body).toEqual({ ok: true, next: "/challenge?from=checklist", qualified: false });
+    expect(b.body).toEqual({ ok: true, next: "/checklist/thank-you?preaches=less_often", qualified: false });
     expect(tagRegularPreacher).toHaveBeenCalledTimes(1);
     expect(addChecklistContact).not.toHaveBeenCalled();
     expect(insert).not.toHaveBeenCalled();

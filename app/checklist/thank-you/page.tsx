@@ -18,11 +18,13 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-// The checklist is on its way; the next step offered is the 14-day trial.
-export default function Page() {
+// The checklist is on its way; the next step offered is the 14-day trial. People who don't preach
+// most weeks arrive with ?preaches=less_often and don't load the Pixel (see lib/preachFrequency.ts).
+export default async function Page({ searchParams }: { searchParams: Promise<{ preaches?: string }> }) {
+  const { preaches } = await searchParams;
   return (
     <>
-      <MetaPixel pixelId={FB_PIXEL_ID} />
+      {preaches !== "less_often" && <MetaPixel pixelId={FB_PIXEL_ID} />}
       <MetaLeadEvent />
       <div className={`${jakarta.variable} ${lora.variable}`}>
         <TrialPitchPage />
